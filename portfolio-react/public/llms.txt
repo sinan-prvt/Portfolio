@@ -1,6 +1,6 @@
 # Mohamed Sinan
 
-> Python full stack developer in Malappuram, Kerala, India. Builds Django and FastAPI backends, React apps, LangGraph AI agents and online stores. Open to freelance projects and full-time roles, remote (UTC+5:30).
+> Freelance web and software developer in Malappuram, Kerala, India. Builds business websites, online stores, Django and React web apps and LangGraph AI agents. Takes freelance projects, remote (UTC+5:30).
 
 ## Services
 - [Web and software developer in Malappuram, Kerala](https://mohamedsinan.tech/web-developer-malappuram/): Mohamed Sinan is a web and software developer in Malappuram, Kerala, building business websites, online stores, custom software and AI features.

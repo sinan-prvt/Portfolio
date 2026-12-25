@@ -333,10 +333,15 @@ new ResizeObserver(() => { clearTimeout(box.t); box.t = setTimeout(() => ScrollT
 $('#form').addEventListener('submit', e => {
   e.preventDefault();
   const f = e.target, v = n => f.elements[n].value.trim(), note = $('#note');
-  if (!f.checkValidity()) { note.textContent = 'Add your name, a valid email and a message.'; f.querySelector(':invalid').focus(); return; }
+  const wa = e.submitter?.value === 'wa'; f.elements.email.required = !wa; // WhatsApp needs no email address
+  if (!f.checkValidity()) { note.textContent = wa ? 'Add your name and a message.' : 'Add your name, a valid email and a message.'; f.querySelector(':invalid').focus(); return; }
+  if (wa) { note.textContent = 'Opening WhatsApp.'; open(`${$('#wa').href.split('?')[0]}?text=${encodeURIComponent(`${ticket ? `${ticket}: ` : ''}${v('message')}\n\n${v('name')}`)}`, '_blank', 'noopener'); return; }
   note.textContent = 'Opening your email app. If nothing opens, copy my email address instead.';
   location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`${ticket || 'Project enquiry'} from ${v('name')}`)}&body=${encodeURIComponent(`${v('message')}\n\n${v('name')} · ${v('email')}`)}`;
 });
+
+// phones: the WhatsApp button shows once the hero has scrolled away
+new IntersectionObserver(([e]) => $('#wa').classList.toggle('on', !e.isIntersecting)).observe($('.hero .acts'));
 
 /* fonts and images change heights: re-measure once they are in */
 document.fonts?.ready.then(() => ScrollTrigger.refresh());

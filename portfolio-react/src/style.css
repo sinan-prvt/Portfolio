@@ -581,3 +581,12 @@ form .btn{justify-self:start;font-family:inherit}#note{align-self:center}#note:e
   .foot-cols{grid-template-columns:minmax(0,1fr)}.foot-end{flex-direction:column}
 }
 @media(prefers-reduced-motion:reduce){.shutter{display:none!important}*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}.js .air-wrap .air b{background:linear-gradient(#ee3a2c,#df1f1a);color:#fff1ec}}
+
+/* WhatsApp chat button, bottom right on every page */
+.wa{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:9px;min-height:48px;padding:0 18px 0 14px;border-radius:24px;background:#25d366;color:#0b2414;font-size:15px;font-weight:650;text-decoration:none;box-shadow:0 6px 20px #0004;transition:transform .25s}
+.wa svg{width:24px;height:24px}.wa:hover{transform:translateY(-2px)}
+@media(max-width:600px){.wa{width:52px;height:52px;padding:0;justify-content:center;border-radius:50%}.wa span{display:none}.wa svg{width:28px;height:28px}}
+@media print{.wa{display:none}}
+.foot{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+/* phones: wait until the hero buttons have scrolled away */
+@media(max-width:600px){.js .wa{transition:opacity .3s,visibility .3s}.js .wa:not(.on){opacity:0;visibility:hidden}}

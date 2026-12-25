@@ -47,10 +47,10 @@ export const AGENCY = [
 ];
 
 export const SERVICES = [
-  { href: '/services/django-fastapi-developer/', name: 'Backend & APIs', desc: 'Secure, documented REST APIs in Django, DRF and FastAPI.', items: ['Django / DRF', 'FastAPI', 'PostgreSQL', 'JWT & OAuth', 'Swagger docs'], img: '/assets/aivent.webp', c: '#ff5a2e' },
+  { href: '/services/ecommerce-wordpress-developer/', name: 'Websites & online stores', desc: 'Business websites and stores that are easy to run day to day.', items: ['WordPress', 'WooCommerce', 'Shopify', 'Razorpay', 'Theme work'], img: '/assets/smfootware.webp', c: '#6c8cff' },
   { href: '/services/react-full-stack-developer/', name: 'Full-stack web apps', desc: 'React interfaces wired to the backend I build for them.', items: ['React', 'Redux', 'Tailwind CSS', 'Dashboards', 'Payments'], img: '/assets/taskio.webp', c: '#ffc94a' },
+  { href: '/services/django-fastapi-developer/', name: 'Backend & APIs', desc: 'Secure, documented REST APIs in Django, DRF and FastAPI.', items: ['Django / DRF', 'FastAPI', 'PostgreSQL', 'JWT & OAuth', 'Swagger docs'], img: '/assets/aivent.webp', c: '#ff5a2e' },
   { href: '/services/ai-agent-developer/', name: 'AI agents', desc: 'LLM features that plan, act and check their own work.', items: ['LangGraph', 'LangChain', 'RAG', 'Groq', 'Live streaming'], img: '/assets/resiko.webp', c: '#3ddc97' },
-  { href: '/services/ecommerce-wordpress-developer/', name: 'E-commerce & WordPress', desc: 'Custom stores and themes that are easy to run day to day.', items: ['WordPress', 'WooCommerce', 'Shopify', 'Razorpay', 'Theme work'], img: '/assets/smfootware.webp', c: '#6c8cff' },
 ];
 
 export const STEPS = [
@@ -72,11 +72,11 @@ export const NOTES = [
 export const FAQ = [
   ['Who is Mohamed Sinan?', 'Mohamed Sinan is a Python full stack developer from Malappuram, Kerala, India. He builds backends with Django and FastAPI, interfaces with React, and AI agents with LangGraph. He works as a web developer at CreativHeads Agency and has shipped 11 projects, including Resiko, an AI resume optimization agent.'],
   ['Is he a web developer or a software developer?', 'Both. He is a full stack web and software developer based in Malappuram, Kerala. He builds websites and online stores, and the software behind them: APIs, databases, dashboards and AI features.'],
-  ['Is he available for freelance work?', 'Yes. He takes on freelance projects and is open to full-time roles, working remotely from Kerala (UTC+5:30) with clients anywhere. The working day overlaps with the Gulf and Europe, and a morning or evening call works for the US.'],
+  ['Is he available for freelance work?', 'Yes. He takes on freelance website, online store and web app projects, working remotely from Kerala (UTC+5:30) with clients anywhere. The working day overlaps with the Gulf and Europe, and a morning or evening call works for the US.'],
   ['What can he build?', 'REST APIs and backends in Django, Django REST Framework and FastAPI, full-stack web apps with React, AI agents and RAG features with LangGraph and LangChain, and online stores with WooCommerce, Shopify or a custom Django backend.'],
   ['How much does a project cost?', 'It depends on the scope, so the price comes after the brief. A clear, stable scope suits a fixed price split into milestones. Open-ended work or fixes to an existing codebase suit an hourly rate.'],
   ['Can he fix or speed up an existing Django app?', 'Yes. He measures the slow endpoints first, then works through N+1 queries, indexes, pagination, caching and background jobs. At Bridgeon, query and PostgreSQL tuning improved API response time by 20%.'],
-  ['How do I start a project with him?', 'Send a short brief through the contact form or by email: the goal, the must-have features, what already exists, and your deadline and budget range. After that come a plan, a build you can open and test, and a documented handover.'],
+  ['How do I start a project with him?', 'Send a short brief on WhatsApp, through the contact form or by email: the goal, the must-have features, what already exists, and your deadline and budget range. After that come a plan, a build you can open and test, and a documented handover.'],
 ];
 
 // group: b = backend & AI, f = frontend, d = devops & tools

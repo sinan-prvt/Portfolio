@@ -8,11 +8,11 @@ export const homeSchema = {
   '@context': 'https://schema.org',
   '@graph': [
     { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Mohamed Sinan', inLanguage: 'en', publisher: ME },
-    { '@type': 'ProfilePage', '@id': `${SITE}/#profile`, url: `${SITE}/`, name: 'Mohamed Sinan, Python full stack developer', isPartOf: { '@id': `${SITE}/#website` }, mainEntity: ME, primaryImageOfPage: `${SITE}/og/home.jpg` },
+    { '@type': 'ProfilePage', '@id': `${SITE}/#profile`, url: `${SITE}/`, name: 'Mohamed Sinan, freelance web and software developer', isPartOf: { '@id': `${SITE}/#website` }, mainEntity: ME, primaryImageOfPage: `${SITE}/og/home.jpg` },
     {
       '@type': 'Person', '@id': `${SITE}/#person`, name: 'Mohamed Sinan', url: `${SITE}/`, image: `${SITE}/assets/sinan_nobg.png`,
       jobTitle: ['Full Stack Web Developer', 'Python Developer', 'Software Developer'], email: 'mohamedsinan9400@gmail.com',
-      description: 'Python full stack developer in Kerala, India, building Django and FastAPI backends, React apps and LangGraph AI agents.',
+      description: 'Freelance web and software developer in Kerala, India, building business websites, online stores, web apps and AI features.',
       address: { '@type': 'PostalAddress', addressLocality: 'Malappuram', addressRegion: 'Kerala', addressCountry: 'IN' },
       worksFor: { '@type': 'Organization', name: 'CreativHeads Agency' },
       affiliation: { '@type': 'CollegeOrUniversity', name: 'Indira Gandhi National Open University' },
