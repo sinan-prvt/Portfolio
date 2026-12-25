@@ -3,6 +3,7 @@
 > Python full stack developer in Malappuram, Kerala, India. Builds Django and FastAPI backends, React apps, LangGraph AI agents and online stores. Open to freelance projects and full-time roles, remote (UTC+5:30).
 
 ## Services
+- [Web and software developer in Malappuram, Kerala](https://mohamedsinan.tech/web-developer-malappuram/): Mohamed Sinan is a web and software developer in Malappuram, Kerala, building business websites, online stores, custom software and AI features.
 - [Django & FastAPI backend development](https://mohamedsinan.tech/services/django-fastapi-developer/): Freelance Django and FastAPI developer in Kerala, India. REST APIs, payments, auth and performance work, built, tested and documented for clients worldwide.
 - [AI agent development](https://mohamedsinan.tech/services/ai-agent-developer/): Hire an AI agent developer who works with LangGraph, LangChain, RAG and FastAPI. Agents that check their own work, stream live and keep costs capped.
 - [Full-stack web app development](https://mohamedsinan.tech/services/react-full-stack-developer/): Full stack developer in Kerala, India, for React and Django web apps: dashboards, customer portals and MVPs, with one person building frontend and backend.
@@ -14,6 +15,7 @@
 - [Hopyfy Cart](https://github.com/sinan-prvt/Hopyfy_Cart): multi-vendor store (React, DRF, Razorpay)
 
 ## Articles
+- [How to Find the Best Web Developer in Kerala](https://mohamedsinan.tech/blog/best-web-developer-kerala/)
 - [Building an AI agent with LangGraph, FastAPI and SSE](https://mohamedsinan.tech/blog/langgraph-fastapi-ai-agent-sse/)
 - [Django REST Framework performance checklist](https://mohamedsinan.tech/blog/django-rest-api-performance-checklist/)
 - [Hiring a freelance Django developer](https://mohamedsinan.tech/blog/hire-freelance-django-developer/)

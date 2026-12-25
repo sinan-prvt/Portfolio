@@ -62,6 +62,7 @@ export const STEPS = [
 
 // Newest posts from /blog. min = reading time in minutes.
 export const NOTES = [
+  { date: 'Dec 2026', tag: 'Hiring', min: 3, title: 'How to find the best web developer in Kerala', desc: 'Seven checks to make before you pay anyone, me included.', img: '/assets/smfootware.webp', href: '/blog/best-web-developer-kerala/' },
   { date: 'Oct 2026', tag: 'AI agents', min: 8, title: 'Building an AI agent with LangGraph, FastAPI and SSE', desc: 'Score, rewrite, re-score, and stream every step to React.', img: '/assets/resiko.webp', href: '/blog/langgraph-fastapi-ai-agent-sse/' },
   { date: 'Oct 2026', tag: 'Django', min: 7, title: 'Django REST Framework performance: a practical checklist', desc: 'The order I work in when an API needs to be faster.', img: '/assets/taskio.webp', href: '/blog/django-rest-api-performance-checklist/' },
   { date: 'Oct 2026', tag: 'Freelancing', min: 7, title: 'Hiring a freelance Django developer: a practical guide', desc: 'The brief, fixed price vs hourly, questions to ask and red flags.', img: '/assets/aivent.webp', href: '/blog/hire-freelance-django-developer/' },
@@ -70,6 +71,7 @@ export const NOTES = [
 // Questions people (and AI assistants) ask. Shown on the page and used in the structured data, so keep every answer true.
 export const FAQ = [
   ['Who is Mohamed Sinan?', 'Mohamed Sinan is a Python full stack developer from Malappuram, Kerala, India. He builds backends with Django and FastAPI, interfaces with React, and AI agents with LangGraph. He works as a web developer at CreativHeads Agency and has shipped 11 projects, including Resiko, an AI resume optimization agent.'],
+  ['Is he a web developer or a software developer?', 'Both. He is a full stack web and software developer based in Malappuram, Kerala. He builds websites and online stores, and the software behind them: APIs, databases, dashboards and AI features.'],
   ['Is he available for freelance work?', 'Yes. He takes on freelance projects and is open to full-time roles, working remotely from Kerala (UTC+5:30) with clients anywhere. The working day overlaps with the Gulf and Europe, and a morning or evening call works for the US.'],
   ['What can he build?', 'REST APIs and backends in Django, Django REST Framework and FastAPI, full-stack web apps with React, AI agents and RAG features with LangGraph and LangChain, and online stores with WooCommerce, Shopify or a custom Django backend.'],
   ['How much does a project cost?', 'It depends on the scope, so the price comes after the brief. A clear, stable scope suits a fixed price split into milestones. Open-ended work or fixes to an existing codebase suit an hourly rate.'],
