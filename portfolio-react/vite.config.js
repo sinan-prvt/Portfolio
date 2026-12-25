@@ -27,5 +27,5 @@ const prerender = {
 
 export default defineConfig({
   plugins: [prerender],
-  build: { rollupOptions: { input: ['index.html', '404.html', ...pages('blog'), ...pages('services')] } },
+  build: { rollupOptions: { input: ['index.html', '404.html', 'web-developer-malappuram/index.html', ...pages('blog'), ...pages('services')] } },
 })

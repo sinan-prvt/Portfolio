@@ -11,7 +11,7 @@ export const homeSchema = {
     { '@type': 'ProfilePage', '@id': `${SITE}/#profile`, url: `${SITE}/`, name: 'Mohamed Sinan, Python full stack developer', isPartOf: { '@id': `${SITE}/#website` }, mainEntity: ME, primaryImageOfPage: `${SITE}/og/home.jpg` },
     {
       '@type': 'Person', '@id': `${SITE}/#person`, name: 'Mohamed Sinan', url: `${SITE}/`, image: `${SITE}/assets/sinan_nobg.png`,
-      jobTitle: 'Python Full Stack Developer', email: 'mohamedsinan9400@gmail.com',
+      jobTitle: ['Full Stack Web Developer', 'Python Developer', 'Software Developer'], email: 'mohamedsinan9400@gmail.com',
       description: 'Python full stack developer in Kerala, India, building Django and FastAPI backends, React apps and LangGraph AI agents.',
       address: { '@type': 'PostalAddress', addressLocality: 'Malappuram', addressRegion: 'Kerala', addressCountry: 'IN' },
       worksFor: { '@type': 'Organization', name: 'CreativHeads Agency' },
@@ -20,10 +20,10 @@ export const homeSchema = {
         { '@type': 'EducationalOccupationalCredential', name: 'Prompt Engineering for Everyone', recognizedBy: { '@type': 'Organization', name: 'IBM Developer Skills Network' } },
         { '@type': 'EducationalOccupationalCredential', name: 'Generative AI Mastermind', recognizedBy: { '@type': 'Organization', name: 'Outskill' } },
       ],
-      knowsAbout: ['Python', 'Django', 'Django REST Framework', 'FastAPI', 'React', 'PostgreSQL', 'LangGraph', 'LangChain', 'AI agents', 'Retrieval-augmented generation', 'Docker', 'AWS', 'WooCommerce', 'Shopify'],
+      knowsAbout: ['Web development', 'Software development', 'Python', 'Django', 'Django REST Framework', 'FastAPI', 'React', 'PostgreSQL', 'LangGraph', 'LangChain', 'AI agents', 'Retrieval-augmented generation', 'Docker', 'AWS', 'WooCommerce', 'Shopify'],
       sameAs: ['https://www.linkedin.com/in/mohamedsinann', 'https://github.com/sinan-prvt'],
     },
-    ...SERVICES.map(s => ({ '@type': 'Service', '@id': `${SITE}${s.href}#service`, name: s.name, description: s.desc, url: SITE + s.href, provider: ME, areaServed: 'Worldwide' })),
+    ...SERVICES.map(s => ({ '@type': 'Service', '@id': `${SITE}${s.href}#service`, name: s.name, description: s.desc, url: SITE + s.href, provider: ME, areaServed: ['Malappuram', 'Kerala', 'India', 'Worldwide'] })),
     {
       '@type': 'ItemList', name: 'Projects by Mohamed Sinan',
       itemListElement: [...FEATURED, ...SIDE].map((p, i) => ({
