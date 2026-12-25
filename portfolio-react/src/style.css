@@ -389,6 +389,16 @@ section{position:relative;overflow-x:clip}
 .pin{display:none}
 @media(hover:hover){.nt:hover .tx{translate:10px 0}.nt:hover .sq{background:var(--ink);color:#fff}.nt:hover .sq svg{transform:translateX(3px)}.sq svg{transition:transform .5s var(--ease)}}
 
+/* questions */
+.ask-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,100px);align-items:start}
+.ask .head{margin:0}.ask .head .body{margin-top:26px}
+.faqs{border-top:1px solid var(--line)}.faqs details{border-bottom:1px solid var(--line)}
+.faqs summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;cursor:pointer;list-style:none}.faqs summary::-webkit-details-marker{display:none}
+.faqs summary::after{content:"+";flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:6px;background:#ffffff14;font:400 18px/1 var(--mono);transition:background .35s,color .35s}
+.faqs [open] summary::after{content:"−";background:var(--acc);color:var(--ink)}
+.faqs h3{font-size:clamp(20px,1.8vw,27px);line-height:1.15;font-weight:600;font-stretch:112%;letter-spacing:-.03em}
+.faqs p{max-width:62ch;padding:0 56px 28px 0;font-size:16.5px;line-height:1.6;color:#d3cbc2}
+
 /* contact */
 .contact{background:var(--acc);--dim:#3a1a0e;--line:#17131150}
 .contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,350px);gap:clamp(36px,6vw,100px);align-items:start}
@@ -543,6 +553,7 @@ form .btn{justify-self:start;font-family:inherit}#note{align-self:center}#note:e
   .pin{display:block;grid-area:1/5/4/6;position:relative;align-self:start;margin-top:8px;border:5px solid #fff;background:#fff;box-shadow:0 10px 18px -8px #17131180;transform:rotate(2deg)}.pin img{width:100%;aspect-ratio:.8;object-fit:cover;object-position:30% 0}
   .pin::before{content:"";position:absolute;left:10px;top:-18px;width:9px;height:27px;border:1.5px solid #6f6a64;border-radius:6px;z-index:1}
 
+  .ask-grid{grid-template-columns:minmax(0,1fr)}.faqs p{padding-right:0}
   .contact-grid{grid-template-columns:minmax(0,1fr);gap:44px}.booth{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}.air-wrap{padding-top:0}.air-wrap::before{display:none}.book{margin:0}
   .foot-cols{grid-template-columns:1fr 1fr}.foot-cols>div:first-child{grid-column:1/-1}
 }

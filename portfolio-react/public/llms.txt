@@ -1,0 +1,24 @@
+# Mohamed Sinan
+
+> Python full stack developer in Malappuram, Kerala, India. Builds Django and FastAPI backends, React apps, LangGraph AI agents and online stores. Open to freelance projects and full-time roles, remote (UTC+5:30).
+
+## Services
+- [Django & FastAPI backend development](https://mohamedsinan.tech/services/django-fastapi-developer/): Freelance Django and FastAPI developer in Kerala, India. REST APIs, payments, auth and performance work, built, tested and documented for clients worldwide.
+- [AI agent development](https://mohamedsinan.tech/services/ai-agent-developer/): Hire an AI agent developer who works with LangGraph, LangChain, RAG and FastAPI. Agents that check their own work, stream live and keep costs capped.
+- [Full-stack web app development](https://mohamedsinan.tech/services/react-full-stack-developer/): Full stack developer in Kerala, India, for React and Django web apps: dashboards, customer portals and MVPs, with one person building frontend and backend.
+- [E-commerce and WordPress development](https://mohamedsinan.tech/services/ecommerce-wordpress-developer/): WordPress, WooCommerce and Shopify developer in Kerala, India. Custom themes, online stores, Razorpay payments and WhatsApp ordering that are easy to run.
+
+## Projects
+- [Resiko](https://resiko.app/): AI resume optimization agent (LangGraph, FastAPI, Groq, React, PostgreSQL)
+- [Aivent](https://github.com/sinan-prvt/Aivent_frontend): event platform with microservices and AI planning (Django, DRF, React, Docker)
+- [Hopyfy Cart](https://github.com/sinan-prvt/Hopyfy_Cart): multi-vendor store (React, DRF, Razorpay)
+
+## Articles
+- [Building an AI agent with LangGraph, FastAPI and SSE](https://mohamedsinan.tech/blog/langgraph-fastapi-ai-agent-sse/)
+- [Django REST Framework performance checklist](https://mohamedsinan.tech/blog/django-rest-api-performance-checklist/)
+- [Hiring a freelance Django developer](https://mohamedsinan.tech/blog/hire-freelance-django-developer/)
+
+## Contact
+- [Contact form](https://mohamedsinan.tech/#contact)
+- [LinkedIn](https://www.linkedin.com/in/mohamedsinann)
+- [GitHub](https://github.com/sinan-prvt)
