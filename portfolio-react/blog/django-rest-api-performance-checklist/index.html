@@ -4,24 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Django REST Framework Performance: A Practical Checklist | Mohamed Sinan</title>
-<meta name="description" content="A practical checklist for making a slow Django REST Framework API faster: measuring first, fixing N+1 queries with select_related and prefetch_related, indexes, pagination, caching and background jobs.">
+<meta name="description" content="How to speed up a slow Django REST Framework API: measure first, fix N+1 queries, add indexes, paginate, cache, and move slow work to Celery.">
 <meta name="author" content="Mohamed Sinan">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://mohamedsinan.tech/blog/django-rest-api-performance-checklist/">
-<link rel="icon" type="image/png" href="/assets/sinan_nobg.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#171311">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Mohamed Sinan">
 <meta property="og:title" content="Django REST Framework Performance: A Practical Checklist">
 <meta property="og:description" content="Measure first, fix N+1 queries, add the right indexes, paginate, cache and move slow work to the background.">
 <meta property="og:url" content="https://mohamedsinan.tech/blog/django-rest-api-performance-checklist/">
-<meta property="og:image" content="https://mohamedsinan.tech/assets/sinan_nobg.png">
+<meta property="og:image" content="https://mohamedsinan.tech/og/post-django.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="article:published_time" content="2026-10-04">
 <meta property="article:author" content="https://mohamedsinan.tech/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Django REST Framework Performance: A Practical Checklist">
 <meta name="twitter:description" content="Measure first, fix N+1 queries, add the right indexes, paginate, cache and move slow work to the background.">
-<meta name="twitter:image" content="https://mohamedsinan.tech/assets/sinan_nobg.png">
+<meta name="twitter:image" content="https://mohamedsinan.tech/og/post-django.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -33,7 +37,7 @@
       "datePublished": "2026-10-04",
       "dateModified": "2026-10-04",
       "mainEntityOfPage": "https://mohamedsinan.tech/blog/django-rest-api-performance-checklist/",
-      "image": "https://mohamedsinan.tech/assets/sinan_nobg.png",
+      "image": "https://mohamedsinan.tech/og/post-django.jpg",
       "author": { "@type": "Person", "@id": "https://mohamedsinan.tech/#person", "name": "Mohamed Sinan", "url": "https://mohamedsinan.tech/" },
       "publisher": { "@type": "Person", "@id": "https://mohamedsinan.tech/#person", "name": "Mohamed Sinan" },
       "proficiencyLevel": "Intermediate",
@@ -59,7 +63,7 @@
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="/"><i>S</i>Mohamed Sinan</a>
-    <nav class="menu" aria-label="Primary"><a href="/">Home</a><a href="/blog/" aria-current="page">Blog</a><a href="/#contact">Contact</a></nav>
+    <nav class="menu" aria-label="Primary"><a href="/">Home</a><a href="/services/">Services</a><a href="/blog/" aria-current="page">Blog</a><a href="/#contact">Contact</a></nav>
     <a class="btn pri" href="/#contact">Hire me</a>
   </div>
 </header>
@@ -70,7 +74,7 @@
       <ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li>Django</li></ol>
       <h1>Django REST Framework performance: a practical <span class="serif">checklist</span></h1>
       <p class="lede">Most slow Django APIs aren't slow because of Python. They're slow because of the database. This is the order I work through when an endpoint needs to get faster.</p>
-      <div class="meta"><span>By Mohamed Sinan</span><time datetime="2026-10-04">4 Oct 2026</time><span>7 min read</span></div>
+      <div class="meta"><span>By <a href="/#about" rel="author">Mohamed Sinan</a></span><time datetime="2026-10-04">4 Oct 2026</time><span>7 min read</span></div>
     </div>
 
     <div class="wrap"><div class="prose">
@@ -168,12 +172,12 @@ send_order_confirmation.delay(order.id)</code></pre>
       <div class="cta">
         <h2>Is your Django app slow?</h2>
         <p>I audit and speed up Django and DRF backends as a freelancer. Send me the slow endpoint and I'll tell you where the time goes.</p>
-        <div class="row"><a class="btn pri" href="/#contact">Contact me ↗</a><a class="btn" href="/#work">See my work</a></div>
+        <div class="row"><a class="btn pri" href="/#contact">Contact me ↗</a><a class="btn" href="/services/django-fastapi-developer/">Django &amp; FastAPI development</a><a class="btn" href="/#work">See my work</a></div>
       </div>
     </div></div>
   </article>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Mohamed Sinan · Kerala, India</span><nav aria-label="Footer"><a href="/">Home</a><a href="/blog/">Blog</a><a href="https://github.com/sinan-prvt" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/mohamedsinann" target="_blank" rel="noopener">LinkedIn</a></nav></div></footer>
+<footer><div class="wrap"><span>© 2026 Mohamed Sinan · Kerala, India</span><nav aria-label="Footer"><a href="/">Home</a><a href="/services/">Services</a><a href="/blog/">Blog</a><a href="https://github.com/sinan-prvt" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/mohamedsinann" target="_blank" rel="noopener">LinkedIn</a></nav></div></footer>
 </body>
 </html>
