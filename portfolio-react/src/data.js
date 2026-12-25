@@ -1,19 +1,19 @@
 // All portfolio content that repeats lives here. Edit this file to update the site.
 export const FEATURED = [
   {
-    name: 'Resiko', kind: 'AI resume optimization agent', cat: 'AI · Full stack', img: '/assets/resiko.webp',
+    c: '#ff4d73', name: 'Resiko', kind: 'AI resume optimization agent', cat: 'AI · Full stack', img: '/assets/resiko.webp',
     desc: 'Scores a resume against a job description, then improves it in a loop. ATS scoring, cover letters, missing-skills analysis and a builder with 9 templates, streamed live over SSE.',
     tags: ['React', 'FastAPI', 'LangGraph', 'Groq', 'PostgreSQL'],
     live: 'https://resiko.app/', code: 'https://github.com/agenitic-lab/Resume-Agent',
   },
   {
-    name: 'Aivent', kind: 'Universal event operating system', cat: 'Microservices', img: '/assets/aivent.webp',
+    c: '#3f63ff', name: 'Aivent', kind: 'Universal event operating system', cat: 'Microservices', img: '/assets/aivent.webp',
     desc: 'Event planning, vendor coordination and live operations in one place. AI planning on a Hybrid RAG engine, WebSocket chat, payments, and dashboards for admins, vendors and customers.',
     tags: ['Django', 'DRF', 'React', 'Docker', 'Kubernetes', 'LangChain'],
     code: 'https://github.com/sinan-prvt/Aivent_frontend',
   },
   {
-    name: 'Hopyfy Cart', kind: 'Scalable multi-vendor store', cat: 'E-commerce', img: '/assets/hopyfycart.webp',
+    c: '#ffc94a', name: 'Hopyfy Cart', kind: 'Scalable multi-vendor store', cat: 'E-commerce', img: '/assets/hopyfycart.webp',
     desc: 'An e-commerce platform with multi-vendor support, integrated payments and a streamlined shopping experience.',
     tags: ['React', 'DRF', 'Razorpay'],
     code: 'https://github.com/sinan-prvt/Hopyfy_Cart',
@@ -51,6 +51,20 @@ export const SERVICES = [
   { name: 'Full-stack web apps', desc: 'React interfaces wired to the backend I build for them.', items: ['React', 'Redux', 'Tailwind CSS', 'Dashboards', 'Payments'], img: '/assets/taskio.webp', c: '#ffc94a' },
   { name: 'AI agents', desc: 'LLM features that plan, act and check their own work.', items: ['LangGraph', 'LangChain', 'RAG', 'Groq', 'Live streaming'], img: '/assets/resiko.webp', c: '#3ddc97' },
   { name: 'E-commerce & WordPress', desc: 'Custom stores and themes that are easy to run day to day.', items: ['WordPress', 'WooCommerce', 'Shopify', 'Razorpay', 'Theme work'], img: '/assets/smfootware.webp', c: '#6c8cff' },
+];
+
+export const STEPS = [
+  { name: 'Brief', when: 'First', desc: 'We talk through goals, users and constraints, and agree on what done looks like.' },
+  { name: 'Plan', when: 'Next', desc: 'Data models, API contracts and screens, mapped out before the heavy coding starts.' },
+  { name: 'Build', when: 'Then', desc: 'Backend and frontend built together, with progress you can open and test.' },
+  { name: 'Ship', when: 'Last', desc: 'Deployed, documented and handed over so your team can run it.' },
+];
+
+// Newest posts from /blog. min = reading time in minutes.
+export const NOTES = [
+  { date: 'Oct 2026', tag: 'AI agents', min: 8, title: 'Building an AI agent with LangGraph, FastAPI and SSE', desc: 'Score, rewrite, re-score, and stream every step to React.', img: '/assets/resiko.webp', href: '/blog/langgraph-fastapi-ai-agent-sse/' },
+  { date: 'Oct 2026', tag: 'Django', min: 7, title: 'Django REST Framework performance: a practical checklist', desc: 'The order I work in when an API needs to be faster.', img: '/assets/taskio.webp', href: '/blog/django-rest-api-performance-checklist/' },
+  { date: 'Oct 2026', tag: 'Freelancing', min: 7, title: 'Hiring a freelance Django developer: a practical guide', desc: 'The brief, fixed price vs hourly, questions to ask and red flags.', img: '/assets/aivent.webp', href: '/blog/hire-freelance-django-developer/' },
 ];
 
 // group: b = backend & AI, f = frontend, d = devops & tools
