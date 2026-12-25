@@ -1,7 +1,7 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
-import { FEATURED, SIDE, AGENCY, SERVICES, TOOLS } from './data.js';
+import { FEATURED, SIDE, AGENCY, SERVICES, TOOLS, STEPS, NOTES } from './data.js';
 
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
@@ -16,16 +16,28 @@ const ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5
 const ext = 'target="_blank" rel="noopener"';
 
 /* ---------- render ---------- */
-$('#strip').innerHTML = FEATURED.map((p, i) => `<button type="button" aria-label="Show ${p.name}"><img src="${p.img}" alt=""><span>${pad(i + 1)}A · ${p.name}</span><svg viewBox="0 0 200 130" preserveAspectRatio="none"><path pathLength="1" d="M30 22C80-4 190 2 194 58c4 60-90 72-140 62C-6 108-8 44 60 14 84 4 120 4 140 10"/></svg></button>`).join('');
-$('#shots').innerHTML = FEATURED.map(p => `<img src="${p.img}" alt="${p.name} home page">`).join('') + '<span id="frameNo">Frame 01A</span>';
-$('#details').innerHTML = FEATURED.map(p => `<article><div><h3>${p.name}</h3><p class="k">${p.kind}</p><div class="acts">${p.live ? `<a class="btn acc" href="${p.live}" ${ext}><span>Live site</span><i>${ARROW}</i></a>` : ''}<a class="btn" href="${p.code}" ${ext}><span>Source code</span><i>${ARROW}</i></a></div></div><div><p class="d">${p.desc}</p><p class="t">${p.tags.join(' · ')}</p></div></article>`).join('');
-$('#serv').innerHTML = SERVICES.map((s, i) => `<li style="--c:${s.c}"><b>${pad(i + 1)}<i></i></b><div><h3>${s.name}</h3><p>${s.desc}</p><div class="chips">${s.items.map(t => `<span>${t}</span>`).join('')}</div></div></li>`).join('');
-$('#pic').innerHTML = SERVICES.map((s, i) => `<div style="--c:${s.c}"><img src="${s.img}" alt="" loading="lazy"><span>${pad(i + 1)} / 04 · ${s.name}</span><em>${pad(i + 1)} · ${s.c}</em></div>`).join('');
-const GROUP = { b: 'Backend', f: 'Frontend', d: 'DevOps' };
-$('#kit').innerHTML = TOOLS.map(([n, g], i) => `<li class="${g}"><div class="tt"><span>${n}</span><small>${GROUP[g]} · ${pad(i + 1)}</small></div></li>`).join('');
-$('#agencyList').innerHTML = AGENCY.map(g => `<h3 class="ag-t fu">${g.title}<small>${String(g.items.length).padStart(2, '0')}</small></h3><div class="ag-g n${g.items.length}">${g.items.map(p => `<a class="ag fu" href="${p.live}" ${ext}><span class="im"><img src="${p.img}" alt="${p.name} website" loading="lazy" width="1200" height="676"></span><small>${p.kind}</small><h4>${p.name}<i aria-hidden="true">↗</i></h4><p>${p.desc}</p></a>`).join('')}</div>`).join('');
-$('#reelAll').textContent = String(SIDE.length).padStart(2, '0');
-$('#film').innerHTML = `<div class="lead" aria-hidden="true"><b>${SIDE.length}</b><strong>The side reel</strong><small>${SIDE.length} frames</small></div>` + SIDE.map(p => `<article><a class="im" href="${p.live || p.code}" ${ext} aria-label="Open ${p.name}"><img src="${p.img}" alt="${p.name} screenshot"></a><div class="row"><h3>${p.name}</h3><div class="links">${p.live ? `<a href="${p.live}" ${ext}>Live site</a>` : ''}${p.code ? `<a href="${p.code}" ${ext}>Code</a>` : ''}</div></div><p>${p.desc}</p><p class="t">${p.stack.join(' · ')}</p></article>`).join('');
+const GO = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+const btn = (href, label, cls = '') => `<a class="btn ${cls}" href="${href}" ${ext}><span>${label}</span><i>${ARROW}</i></a>`;
+$('#strip').innerHTML = FEATURED.map((p, i) => `<button type="button" aria-label="Show ${p.name}"><em>${pad(i + 1)}A</em><span class="fr" style="--c:${p.c}"><img decoding="async" src="${p.img}" alt="" width="1350" height="612"></span><em>MS 400TX ${i + 1}</em><svg viewBox="0 0 200 130" preserveAspectRatio="none"><path pathLength="1" d="M30 22C80-4 190 2 194 58c4 60-90 72-140 62C-6 108-8 44 60 14 84 4 120 4 140 10"/></svg></button>`).join('');
+$('#shots').innerHTML = FEATURED.map(p => `<div class="shot" style="--c:${p.c}"><img decoding="async" src="${p.img}" alt="${p.name} home page" width="1350" height="612"></div>`).join('') + '<span id="frameNo">Frame 01A</span>';
+$('#ticks').innerHTML = FEATURED.map(() => '<i></i>').join('');
+$('#details').innerHTML = FEATURED.map(p => `<article><div><h3>${p.name}</h3><p class="k">${p.kind}</p></div><div><p class="d">${p.desc}</p><p class="t">${p.tags.join(' · ')}</p></div><div class="go"><span class="badge">${p.cat}</span><div class="acts">${p.live ? btn(p.live, 'Live site', 'acc') : ''}${btn(p.code, 'Source code', p.live ? '' : 'acc')}</div></div></article>`).join('');
+$('#serv').innerHTML = SERVICES.map((s, i) => `<li style="--c:${s.c}"><b>${pad(i + 1)}<i></i></b><h3>${s.name}</h3><p>${s.desc}</p><div class="chips">${s.items.map(t => `<span>${t}</span>`).join('')}</div><a class="sq" href="#contact" aria-label="Ask about ${s.name}">${GO}</a></li>`).join('');
+$('#pic').innerHTML = SERVICES.map((s, i) => `<div style="--c:${s.c}"><img decoding="async" src="${s.img}" alt="" loading="lazy"><span><i></i>${pad(i + 1)} / ${pad(SERVICES.length)} · ${s.name}</span><em>${pad(i + 1)} · ${s.c}</em></div>`).join('');
+$('#steps').innerHTML = STEPS.map((s, i) => `<li><svg viewBox="0 0 24 20" aria-hidden="true"><path pathLength="1" d="M2 11c2 2 4 4 5.5 7C11 11 16 5 22 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>${pad(i + 1)}</span><h3>${s.name}</h3><div class="when"><span class="sr">${s.when}</span>${[...s.when].map((c, k) => `<i style="--i:${k}" aria-hidden="true">${c}</i>`).join('')}</div><p>${s.desc}</p></li>`).join('');
+const GROUP = { b: ['Backend & AI', 'Backend'], f: ['Frontend', 'Frontend'], d: ['DevOps', 'DevOps'] };
+let toolNo = 0;
+$('#kit').innerHTML = Object.entries(GROUP).map(([g, [title, label]]) => { const list = TOOLS.filter(t => t[1] === g); return `<div class="bench"><h3>${title}<small>${pad(list.length)}</small></h3><ul>${list.map(([n]) => `<li class="${g}"><div class="tt"><span>${n}</span><small>${label} · ${pad(++toolNo)}</small></div></li>`).join('')}</ul></div>`; }).join('');
+const clips = AGENCY.flatMap((g, k) => g.items.map(p => ({ ...p, re: k ? 'In-house' : 'Client site' })));
+$('#filed').textContent = `${pad(clips.length)} / ${pad(clips.length)}`;
+$('#clips').innerHTML = clips.map((p, i) => `<a class="clip" href="${p.live}" ${ext}><span class="tape"></span><span class="paper-cut"><span class="ch-top"><span>No. ${pad(i + 1)}</span><span>Re: ${p.re}</span></span><img decoding="async" src="${p.img}" alt="${p.name} website" loading="lazy" width="1200" height="676"><strong>${p.name}<i aria-hidden="true">↗</i></strong><span class="cp">${p.desc}</span><small>${p.kind}</small></span></a>`).join('');
+$('#reelAll').textContent = pad(SIDE.length);
+$('#film').innerHTML = `<div class="lead" aria-hidden="true"><b>${SIDE.length}</b><strong>The side reel</strong><small>16 mm · ${SIDE.length} frames</small></div>` + SIDE.map((p, i) => `<article><p class="edge" aria-hidden="true">MS-16 ▸ ${pad(i + 1)}A</p><a class="im" href="${p.live || p.code}" ${ext} aria-label="Open ${p.name}"><img decoding="async" src="${p.img}" alt="${p.name} screenshot" width="1350" height="612"><span>Open</span></a><h3>${p.name}</h3><p class="k">${p.kind}</p><p class="d">${p.desc}</p><div class="row"><div class="st">${p.stack.map(t => `<span>${t}</span>`).join('')}</div><div class="links">${p.live ? `<a href="${p.live}" ${ext}>Live</a>` : ''}${p.code ? `<a href="${p.code}" ${ext}>Code</a>` : ''}</div></div><p class="edge r" aria-hidden="true">${pad(i + 1)}A ◂ MS-16</p></article>`).join('') + '<div class="tail" aria-hidden="true"><small>End of reel</small></div>';
+const DOODLE = [
+  '<svg class="dd" viewBox="0 0 60 34" aria-hidden="true"><path pathLength="1" d="M3 31C8 8 26 2 36 10c8 8-6 18-9 9C25 9 42 3 56 14m-9-5 10 6-5 9"/></svg>',
+  '<svg class="dd ring" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M14 9C40-2 92 2 96 18S62 39 34 36 0 22 8 13 52 1 78 7"/></svg>',
+  '<svg class="dd" viewBox="0 0 60 44" aria-hidden="true"><path pathLength="1" d="m28 6 5 11 12 1-9 8 3 12-11-6-10 6 2-12-9-8 12-1 5-11M46 10l5-6M50 16l7-2"/></svg>'];
+$('#notes').innerHTML = '<i class="margin" id="margin"></i>' + NOTES.map((p, i) => `<a class="nt" href="${p.href}"><span class="ddl">${i % 3 === 1 ? '' : DOODLE[i % 3]}</span><time>${i % 3 === 1 ? DOODLE[1] : ''}${p.date}</time><span class="tx"><strong>${p.title}</strong><span>${p.desc}</span></span><span class="tg">${p.tag}</span><span class="mn">${p.min} min</span><span class="pin"><img decoding="async" src="${p.img}" alt="" loading="lazy"></span><span class="sq">${GO}</span></a>`).join('');
 
 /* ---------- smooth scroll ---------- */
 let lenis = null;
@@ -67,7 +79,7 @@ ScrollTrigger.create({ start: 0, end: 'max', onUpdate: s => {
   nav.classList.toggle('hide', s.direction === 1 && s.scroll() > 300 && !root.classList.contains('open'));
   nav.classList.toggle('solid', s.scroll() > innerHeight * 0.8);
 } });
-['about', 'work', 'services', 'resume', 'contact'].forEach(id => ScrollTrigger.create({
+['work', 'about', 'services', 'resume', 'writing', 'contact'].forEach(id => ScrollTrigger.create({
   trigger: `#${id}`, start: 'top 45%', end: 'bottom 45%',
   onToggle: s => $(`.menu a[href="#${id}"]`).classList.toggle('on', s.isActive),
 }));
@@ -88,14 +100,11 @@ $$('[data-split]').forEach(el => {
   const wrap = (text, tag) => text.split(/(\s+)/).map(w => (/^\s*$/.test(w) ? w : `<${tag} class="w" style="--i:${i++}">${w}</${tag}>`)).join('');
   el.innerHTML = [...el.childNodes].map(n => (n.nodeName === 'BR' ? '<br>' : n.nodeType === 3 ? wrap(n.textContent, 'span') : wrap(n.textContent, n.tagName.toLowerCase()))).join('');
 });
-$$('.tag, .body, .about .acts, .foot .mail, .contact-grid > div:first-child > p, .filters, .roll article, .roll .sub').forEach(el => el.classList.add('fu'));
+$$('.tag, .body, .about .acts, .foot .mail, .lede, .contact .acts, .bench h3, .nt').forEach(el => el.classList.add('fu'));
 $$('.facts li, .serv li').forEach((el, i) => { el.classList.add('rv'); if (i < 3) el.style.setProperty('--d', `${i * 0.09}s`); });
-$$('.call li').forEach((el, i) => { el.classList.add('flap'); el.style.setProperty('--d', `${i * 0.12}s`); });
+$$('.clip').forEach((el, i) => { el.classList.add('drop'); el.style.setProperty('--d', `${(i % 4) * 0.09}s`); });
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
-$$('[data-split], .fu, .rv, .air').forEach(el => io.observe(el));
-// flaps start edge-on with no visible height, so watch their list instead
-new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { $$('.flap').forEach(el => el.classList.add('in')); o.disconnect(); } }, { rootMargin: '0px 0px -20% 0px' }).observe($('.call'));
-
+$$('[data-split], .fu, .rv, .drop, #air, .ticket').forEach(el => io.observe(el));
 /* ---------- hero: move the light, tap for a new backdrop ---------- */
 {
   const glow = $('#glow'), shadow = $('#shadow'), face = $('#face'), name = $('#name'), flash = $('#flash'), lamp = $('#lamp');
@@ -106,7 +115,7 @@ new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { $$('.flap').fo
 
   // size the name so its widest line fills the wall
   const fit = () => {
-    const phone = innerWidth <= 600, box = hero.clientWidth - (phone ? 28 : Math.max(44, innerWidth * 0.05));
+    const phone = innerWidth <= 900, box = hero.clientWidth - (phone ? 40 : Math.max(44, innerWidth * 0.05));
     name.style.setProperty('--fs', '100px');
     const words = $$('#name > span').map(s => s.offsetWidth), w = phone ? Math.max(...words) : words[0] + words[1] + 22;
     name.style.setProperty('--fs', `${(box / w) * 100}px`);
@@ -161,7 +170,7 @@ new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { $$('.flap').fo
     if (e.target.closest('a,button,.swatches')) return;
     lightAt(e); setBack(BACK[(BACK.indexOf(hero.dataset.bg) + 1) % BACK.length]);
   });
-  gsap.matchMedia().add('(min-width: 601px) and (prefers-reduced-motion: no-preference)', () => {
+  gsap.matchMedia().add('(min-width: 901px) and (prefers-reduced-motion: no-preference)', () => {
     gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } })
       .to('#heroIn', { yPercent: 28 }, 0).to('#name', { yPercent: -45 }, 0);
   });
@@ -171,19 +180,19 @@ new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { $$('.flap').fo
 const pct = $('#devPct');
 gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '#tray', start: 'top 85%', end: 'center 50%', scrub: true,
   onUpdate: s => { const n = Math.round(s.progress * 100); pct.textContent = n === 100 ? 'Fixed 100%' : `Developing ${n}%`; } } })
-  .to('#dev', { opacity: 0 }, 0).to('#devBar', { scaleX: 1 }, 0);
-if (!reduce) gsap.fromTo('#print', { rotation: 3 }, { rotation: -1, ease: 'none', scrollTrigger: { trigger: '#tray', start: 'top bottom', end: 'bottom top', scrub: true } });
+  .to('#dev', { opacity: 0 }, 0).to('#safe', { '--on': 0 }, 0).to('#devBar', { scaleX: 1 }, 0);
+if (!reduce) gsap.fromTo('#print', { rotation: -4 }, { rotation: 0, ease: 'none', scrollTrigger: { trigger: '#tray', start: 'top bottom', end: 'bottom top', scrub: true } });
 
 /* ---------- work: contact sheet. Desktop scrubs it with the page, touch layouts swipe it. ---------- */
 {
-  const n = FEATURED.length, strip = $('#strip'), win = $('#sheetWin'), btns = $$('button', strip), shots = $$('#shots img'), arts = $$('#details article'), cnt = $('#cnt');
+  const n = FEATURED.length, strip = $('#strip'), win = $('#sheetWin'), btns = $$('button', strip), ticks = $$('#ticks i'), shots = $$('#shots .shot'), arts = $$('#details article'), cnt = $('#cnt');
   let cur = -1, clean;
   const pick = (a, cx = '0%', cy = '50%') => {
     if (a === cur) return;
     const first = cur < 0;
     shots.forEach((im, k) => { im.classList.toggle('was', k === cur); im.classList.remove('go'); im.classList.toggle('on', k === a); });
     cur = a; cnt.textContent = pad(a + 1); $('#frameNo').textContent = `Frame ${pad(a + 1)}A`;
-    [btns, arts].forEach(l => l.forEach((el, k) => el.classList.toggle('on', k === a)));
+    [btns, arts, ticks].forEach(l => l.forEach((el, k) => el.classList.toggle('on', k === a)));
     btns.forEach((b, k) => b.setAttribute('aria-pressed', k === a));
     if (first || reduce) return;
     shots[a].style.setProperty('--cx', cx); shots[a].style.setProperty('--cy', cy);
@@ -230,6 +239,21 @@ if (!reduce) gsap.fromTo('#print', { rotation: 3 }, { rotation: -1, ease: 'none'
   });
 }
 
+/* ---------- process: the lamp follows the scene you are reading ---------- */
+{
+  const rows = $$('#steps li'), rail = $$('#onset .rail b'), n = rows.length;
+  const set = a => {
+    rows.forEach((li, k) => { li.classList.toggle('on', k === a); li.classList.toggle('done', k <= a); });
+    rail.forEach((b, k) => b.classList.toggle('on', k <= a));
+    $('#setNo').textContent = `${pad(a + 1)} / ${pad(n)}`;
+    $('#setName').textContent = `Scene ${a + 1}/${n} · ${STEPS[a].name}`;
+    $('#setNext').textContent = a < n - 1 ? `Next: ${STEPS[a + 1].name}` : 'Last scene';
+    $('#setBar').style.transform = `scaleX(${Math.min(1, (a + 0.5) / (n - 1))})`;
+  };
+  set(0);
+  rows.forEach((li, i) => { if (i) ScrollTrigger.create({ trigger: li, start: 'top 62%', onEnter: () => set(i), onLeaveBack: () => set(i - 1) }); });
+}
+
 /* ---------- tools: throwable tags ---------- */
 {
   const tags = $$('.tt').map(el => ({ el, x: 0, y: 0, vx: 0, vy: 0, r: 0, held: false }));
@@ -262,21 +286,17 @@ if (!reduce) gsap.fromTo('#print', { rotation: 3 }, { rotation: -1, ease: 'none'
   });
   // load-in: tags drop onto the bench
   if (!reduce) ScrollTrigger.create({ trigger: '#kit', start: 'top 85%', once: true, onEnter: () => tags.forEach((t, i) => { t.y = -60 - Math.random() * 90; t.vx = (Math.random() - 0.5) * 500; wake(t); t.el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 350, delay: i * 8, fill: 'backwards' }); }) });
-  $$('#filters button').forEach(b => b.addEventListener('click', () => {
-    $$('#filters button').forEach(o => o.setAttribute('aria-pressed', o === b));
-    $$('#kit li').forEach(li => li.classList.toggle('off', !!b.dataset.g && !li.classList.contains(b.dataset.g)));
-  }));
 }
 
 /* ---------- credits roll + film reel ---------- */
 // Desktop: section height comes from the travel distance, so motion tracks the scroll 1:1. Touch: native scrolling.
 {
   const sec = $('#resume'), roll = $('#roll'), win = $('#rollWin'), tc = $('#tc');
-  const reel = $('#more'), film = $('#film'), fwin = $('#filmWin'), bar = $('#reelBar'), no = $('#reelNo'), cards = $$('article', film);
+  const reel = $('#more'), film = $('#film'), fwin = $('#filmWin'), no = $('#reelNo'), cards = $$('article', film);
   const code = p => { const f = Math.round(p * 96 * 24); tc.textContent = `00:${pad(Math.floor(f / 1440))}:${pad(Math.floor(f / 24) % 60)}:${pad(f % 24)}`; };
-  const mark = (x, p) => { bar.style.transform = `scaleX(${p})`; let a = 0; cards.forEach((c, k) => { if (c.offsetLeft - x < innerWidth * 0.45) a = k; }); no.textContent = pad(p > 0.98 ? cards.length : a + 1); };
+  const mark = (x, p) => { let a = 0; cards.forEach((c, k) => { if (c.offsetLeft - x < innerWidth * 0.5) a = k; }); no.textContent = pad(p > 0.98 ? cards.length : a + 1); };
   gsap.matchMedia().add('(min-width: 901px)', () => {
-    const from = () => win.clientHeight * 0.3, to = () => win.clientHeight * 0.5 - roll.offsetHeight;
+    const from = () => win.clientHeight * 0.12, to = () => win.clientHeight * 0.84 - roll.offsetHeight;
     const dist = () => Math.max(0, film.offsetLeft * 2 + film.offsetWidth - root.clientWidth);
     const size = () => { sec.style.height = `${innerHeight + from() - to()}px`; reel.style.height = `${innerHeight + dist()}px`; };
     size();
@@ -296,7 +316,14 @@ if (!reduce) gsap.fromTo('#print', { rotation: 3 }, { rotation: -1, ease: 'none'
   });
 }
 
-/* ---------- footer clapperboard ---------- */
+/* ---------- writing: red margin line draws down the page ---------- */
+gsap.fromTo('#margin', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '#notes', start: 'top 80%', end: 'bottom 60%', scrub: true } });
+
+/* ---------- footer: slides out from under the contact section, then the clapperboard snaps ---------- */
+gsap.matchMedia().add('(min-width: 901px) and (prefers-reduced-motion: no-preference)', () => {
+  gsap.fromTo('#footIn', { yPercent: -22 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '#foot', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+});
+/* ---------- clapperboard ---------- */
 const take = $('#take'); let takes = 1;
 ScrollTrigger.create({ trigger: '#clap', start: 'top 75%', onEnter: () => {
   if (reduce) return;
@@ -315,12 +342,25 @@ $('#copy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(EMAIL); b.textContent = 'Copied'; } catch { b.textContent = 'Press Ctrl+C'; getSelection().selectAllChildren($('#copy span')); }
   setTimeout(() => { b.textContent = 'Copy'; }, 1800);
 });
+// the form stays folded until someone starts a project or picks a ticket
+const startBtn = $('#start'), box = $('#formBox'); let ticket = '';
+const openForm = open => {
+  box.classList.toggle('open', open); box.inert = !open; startBtn.setAttribute('aria-expanded', open);
+  if (open) setTimeout(() => { $('#form').elements.name.focus({ preventScroll: true }); const y = box.getBoundingClientRect(); if (y.bottom > innerHeight || y.top < 80) goTo(scrollY + y.top - Math.max(90, (innerHeight - y.height) / 2)); }, reduce ? 0 : 480);
+};
+startBtn.addEventListener('click', () => openForm(!box.classList.contains('open')));
+$$('.ticket').forEach(t => t.addEventListener('click', () => {
+  ticket = t.dataset.ticket;
+  $$('.ticket').forEach(o => o.setAttribute('aria-pressed', o === t));
+  openForm(true);
+}));
+new ResizeObserver(() => { clearTimeout(box.t); box.t = setTimeout(() => ScrollTrigger.refresh(), 200); }).observe(box);
 $('#form').addEventListener('submit', e => {
   e.preventDefault();
   const f = e.target, v = n => f.elements[n].value.trim(), note = $('#note');
   if (!f.checkValidity()) { note.textContent = 'Add your name, a valid email and a message.'; f.querySelector(':invalid').focus(); return; }
   note.textContent = 'Opening your email app. If nothing opens, copy my email address instead.';
-  location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`Project enquiry from ${v('name')}`)}&body=${encodeURIComponent(`${v('message')}\n\n${v('name')} · ${v('email')}`)}`;
+  location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`${ticket || 'Project enquiry'} from ${v('name')}`)}&body=${encodeURIComponent(`${v('message')}\n\n${v('name')} · ${v('email')}`)}`;
 });
 
 /* fonts and images change heights: re-measure once they are in */
