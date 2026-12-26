@@ -71,6 +71,21 @@ export const NOTES = [
   { date: 'Oct 2026', tag: 'Freelancing', min: 7, title: 'Hiring a freelance Django developer: a practical guide', desc: 'The brief, fixed price vs hourly, questions to ask and red flags.', img: '/assets/aivent.webp', href: '/blog/hire-freelance-django-developer/' },
 ];
 
+// Facts on /about/, also used in the structured data. Keep every line true.
+export const PROFILE = {
+  facts: [
+    ['Full name', 'Mohamed Sinan Tharammal'],
+    ['Also written', 'Mohamed Sinan, Mohamed Sinan T, Mohamed Sinan.T'],
+    ['Work', 'Freelance web developer, full stack developer'],
+    ['Based in', 'Malappuram, Kerala, India'],
+    ['Works at', 'CreativHeads Agency'],
+    ['Main tools', 'Python, Django, FastAPI, React, WordPress, Shopify, LangGraph'],
+    ['Projects shipped', '11'],
+  ],
+  jobs: [['CreativHeads Agency', 'Web Developer', 'July 2026 to now'], ['Bridgeon', 'Software Developer Intern', 'May 2025 to July 2026']],
+  study: [['Indira Gandhi National Open University (IGNOU)', 'Bachelor of Computer Applications', 'July 2025 to now'], ['PKMMHSS Edarikode', 'Higher Secondary Education', '2023 to 2025']],
+};
+
 // Questions people (and AI assistants) ask. Shown on the page and used in the structured data, so keep every answer true.
 export const FAQ = [
   ['Who is Mohamed Sinan?', 'Mohamed Sinan Tharammal, also written Mohamed Sinan T, is a freelance web developer in Malappuram, Kerala. He builds business websites, online stores and web apps, using Django, FastAPI and React, and AI agents with LangGraph. He works as a web developer at CreativHeads Agency and has shipped 11 projects, including Resiko, an AI resume optimization agent.'],

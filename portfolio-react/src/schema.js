@@ -4,25 +4,28 @@ import { FEATURED, SIDE, AGENCY, SERVICES, FAQ } from './data.js';
 const SITE = 'https://mohamedsinan.tech';
 const ME = { '@id': `${SITE}/#person` };
 
+const PERSON = {
+  '@type': 'Person', '@id': `${SITE}/#person`, name: 'Mohamed Sinan Tharammal', alternateName: ['Mohamed Sinan', 'Mohamed Sinan T', 'Mohamed Sinan.T'], givenName: 'Mohamed Sinan', familyName: 'Tharammal', url: `${SITE}/`, mainEntityOfPage: `${SITE}/about/`, image: `${SITE}/og/mohamed-sinan-portrait.jpg`,
+  jobTitle: ['Full Stack Web Developer', 'Python Developer', 'Software Developer'], email: 'mohamedsinan9400@gmail.com',
+  description: 'Freelance web and software developer in Kerala, India, building business websites, online stores, web apps and AI features.',
+  disambiguatingDescription: 'Web developer from Malappuram, Kerala, India. Not the athlete or the footballers with a similar name.',
+  address: { '@type': 'PostalAddress', addressLocality: 'Malappuram', addressRegion: 'Kerala', addressCountry: 'IN' },
+  worksFor: { '@type': 'Organization', name: 'CreativHeads Agency' },
+  affiliation: { '@type': 'CollegeOrUniversity', name: 'Indira Gandhi National Open University' },
+  hasCredential: [
+    { '@type': 'EducationalOccupationalCredential', name: 'Prompt Engineering for Everyone', recognizedBy: { '@type': 'Organization', name: 'IBM Developer Skills Network' } },
+    { '@type': 'EducationalOccupationalCredential', name: 'Generative AI Mastermind', recognizedBy: { '@type': 'Organization', name: 'Outskill' } },
+  ],
+  knowsAbout: ['Web development', 'Software development', 'Python', 'Django', 'Django REST Framework', 'FastAPI', 'React', 'PostgreSQL', 'LangGraph', 'LangChain', 'AI agents', 'Retrieval-augmented generation', 'Docker', 'AWS', 'WooCommerce', 'Shopify'],
+  sameAs: ['https://www.linkedin.com/in/mohamedsinann', 'https://github.com/sinan-prvt'],
+};
+
 export const homeSchema = {
   '@context': 'https://schema.org',
   '@graph': [
     { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Mohamed Sinan', alternateName: ['Mohamed Sinan Tharammal', 'mohamedsinan.tech'], inLanguage: 'en', publisher: ME },
-    { '@type': 'ProfilePage', '@id': `${SITE}/#profile`, url: `${SITE}/`, name: 'Mohamed Sinan, freelance web and software developer', isPartOf: { '@id': `${SITE}/#website` }, mainEntity: ME, primaryImageOfPage: `${SITE}/og/mohamed-sinan-portrait.jpg` },
-    {
-      '@type': 'Person', '@id': `${SITE}/#person`, name: 'Mohamed Sinan Tharammal', alternateName: ['Mohamed Sinan', 'Mohamed Sinan T', 'Mohamed Sinan.T'], givenName: 'Mohamed Sinan', familyName: 'Tharammal', url: `${SITE}/`, image: `${SITE}/og/mohamed-sinan-portrait.jpg`,
-      jobTitle: ['Full Stack Web Developer', 'Python Developer', 'Software Developer'], email: 'mohamedsinan9400@gmail.com',
-      description: 'Freelance web and software developer in Kerala, India, building business websites, online stores, web apps and AI features.',
-      address: { '@type': 'PostalAddress', addressLocality: 'Malappuram', addressRegion: 'Kerala', addressCountry: 'IN' },
-      worksFor: { '@type': 'Organization', name: 'CreativHeads Agency' },
-      affiliation: { '@type': 'CollegeOrUniversity', name: 'Indira Gandhi National Open University' },
-      hasCredential: [
-        { '@type': 'EducationalOccupationalCredential', name: 'Prompt Engineering for Everyone', recognizedBy: { '@type': 'Organization', name: 'IBM Developer Skills Network' } },
-        { '@type': 'EducationalOccupationalCredential', name: 'Generative AI Mastermind', recognizedBy: { '@type': 'Organization', name: 'Outskill' } },
-      ],
-      knowsAbout: ['Web development', 'Software development', 'Python', 'Django', 'Django REST Framework', 'FastAPI', 'React', 'PostgreSQL', 'LangGraph', 'LangChain', 'AI agents', 'Retrieval-augmented generation', 'Docker', 'AWS', 'WooCommerce', 'Shopify'],
-      sameAs: ['https://www.linkedin.com/in/mohamedsinann', 'https://github.com/sinan-prvt'],
-    },
+    { '@type': 'WebPage', '@id': `${SITE}/#page`, url: `${SITE}/`, name: 'Mohamed Sinan, freelance web and software developer', isPartOf: { '@id': `${SITE}/#website` }, about: ME, primaryImageOfPage: `${SITE}/og/mohamed-sinan-portrait.jpg` },
+    PERSON,
     ...SERVICES.map(s => ({ '@type': 'Service', '@id': `${SITE}${s.href}#service`, name: s.name, description: s.desc, url: SITE + s.href, provider: ME, areaServed: ['Malappuram', 'Kerala', 'India', 'Worldwide'] })),
     {
       '@type': 'ItemList', name: 'Projects by Mohamed Sinan',
@@ -47,5 +50,15 @@ export const workSchema = {
       },
     },
     { '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ['Work', '/work/']].map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + path })) },
+  ],
+};
+
+// JSON-LD for /about/, the page that says who he is.
+export const aboutSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'ProfilePage', '@id': `${SITE}/about/#page`, url: `${SITE}/about/`, name: 'About Mohamed Sinan Tharammal', isPartOf: { '@id': `${SITE}/#website` }, mainEntity: ME },
+    PERSON,
+    { '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ['About', '/about/']].map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + path })) },
   ],
 };

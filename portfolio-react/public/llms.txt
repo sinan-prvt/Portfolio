@@ -2,6 +2,9 @@
 
 > Also known as Mohamed Sinan and Mohamed Sinan T. Freelance web and software developer in Malappuram, Kerala, India. Builds business websites, online stores, Django and React web apps and LangGraph AI agents. Takes freelance projects, remote (UTC+5:30).
 
+## About
+- [About Mohamed Sinan Tharammal](https://mohamedsinan.tech/about/): who he is, experience, education, projects and official profiles
+
 ## Services
 - [Web and software developer in Malappuram, Kerala](https://mohamedsinan.tech/web-developer-malappuram/): Mohamed Sinan is a web and software developer in Malappuram, Kerala, building business websites, online stores, custom software and AI features.
 - [Django & FastAPI backend development](https://mohamedsinan.tech/services/django-fastapi-developer/): Freelance Django and FastAPI developer in Kerala, India. REST APIs, payments, auth and performance work, built, tested and documented for clients worldwide.

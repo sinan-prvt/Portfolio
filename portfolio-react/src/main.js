@@ -54,7 +54,7 @@ ScrollTrigger.create({ start: 0, end: 'max', onUpdate: s => {
   nav.classList.toggle('hide', s.direction === 1 && s.scroll() > 300 && !root.classList.contains('open'));
   nav.classList.toggle('solid', s.scroll() > innerHeight * 0.8);
 } });
-['work', 'about', 'services', 'resume', 'writing', 'contact'].forEach(id => ScrollTrigger.create({
+['work', 'about', 'services', 'resume', 'contact'].forEach(id => ScrollTrigger.create({
   trigger: `#${id}`, start: 'top 45%', end: 'bottom 45%',
   onToggle: s => $(`.menu a[href="#${id}"], .menu a[href="/${id}/"]`).classList.toggle('on', s.isActive),
 }));
@@ -75,7 +75,7 @@ $$('[data-split]').forEach(el => {
   const wrap = (text, tag) => text.split(/(\s+)/).map(w => (/^\s*$/.test(w) ? w : `<${tag} class="w" style="--i:${i++}">${w}</${tag}>`)).join('');
   el.innerHTML = [...el.childNodes].map(n => (n.nodeName === 'BR' ? '<br>' : n.nodeType === 3 ? wrap(n.textContent, 'span') : wrap(n.textContent, n.tagName.toLowerCase()))).join('');
 });
-$$('.tag, .body, .about .acts, .foot .mail, .lede, .contact .acts, .bench h3, .nt').forEach(el => el.classList.add('fu'));
+$$('.tag, .body, .about .acts, .foot .mail, .lede, .contact .acts, .bench h3').forEach(el => el.classList.add('fu'));
 $$('.facts li, .serv li').forEach((el, i) => { el.classList.add('rv'); if (i < 3) el.style.setProperty('--d', `${i * 0.09}s`); });
 $$('.clip').forEach((el, i) => { el.classList.add('drop'); el.style.setProperty('--d', `${(i % 4) * 0.09}s`); });
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
@@ -290,9 +290,6 @@ if (!reduce) gsap.fromTo('#print', { rotation: -4 }, { rotation: 0, ease: 'none'
     return () => fwin.removeEventListener('scroll', onSwipe);
   });
 }
-
-/* ---------- writing: red margin line draws down the page ---------- */
-gsap.fromTo('#margin', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '#notes', start: 'top 80%', end: 'bottom 60%', scrub: true } });
 
 /* ---------- footer: slides out from under the contact section, then the clapperboard snaps ---------- */
 gsap.matchMedia().add('(min-width: 901px) and (prefers-reduced-motion: no-preference)', () => {

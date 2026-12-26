@@ -1,14 +1,14 @@
 import { readdirSync } from 'node:fs'
 import { defineConfig } from 'vite'
-import { html, workHtml } from './src/render.js'
-import { homeSchema, workSchema } from './src/schema.js'
+import { html, workHtml, blogHtml, aboutHtml } from './src/render.js'
+import { homeSchema, workSchema, aboutSchema } from './src/schema.js'
 
 // Every folder in blog/ and services/ with an index.html is its own crawlable page.
 const pages = dir => [`${dir}/index.html`, ...readdirSync(dir, { withFileTypes: true })
   .filter(d => d.isDirectory()).map(d => `${dir}/${d.name}/index.html`)]
 
-// Writes the content from src/data.js into the home and work pages, so crawlers that don't run JavaScript see all of it.
-const FILL = { '/index.html': [html, homeSchema], '/work/index.html': [workHtml, workSchema] }
+// Writes the content from src/data.js into the home, work, about and blog pages, so crawlers that don't run JavaScript see all of it.
+const FILL = { '/index.html': [html, homeSchema], '/work/index.html': [workHtml, workSchema], '/about/index.html': [aboutHtml, aboutSchema], '/blog/index.html': [blogHtml] }
 const prerender = {
   name: 'prerender-pages',
   transformIndexHtml: {
@@ -21,6 +21,7 @@ const prerender = {
         if (!slot.test(page)) throw new Error(`${ctx.path} has no empty element with id "${id}"`)
         page = page.replace(slot, (_, open, tag, close) => open + content + close)
       }
+      if (!schema) return page
       const json = JSON.stringify(schema).replace(/</g, '\\u003c')
       return page.replace('<!--schema-->', () => `<script type="application/ld+json">${json}</script>`)
     },
@@ -29,5 +30,5 @@ const prerender = {
 
 export default defineConfig({
   plugins: [prerender],
-  build: { rollupOptions: { input: ['index.html', '404.html', 'work/index.html', 'web-developer-malappuram/index.html', ...pages('blog'), ...pages('services')] } },
+  build: { rollupOptions: { input: ['index.html', '404.html', 'work/index.html', 'about/index.html', 'web-developer-malappuram/index.html', ...pages('blog'), ...pages('services')] } },
 })

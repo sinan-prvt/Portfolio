@@ -395,10 +395,10 @@ section{position:relative;overflow-x:clip}
 .ask .head{margin:0}.ask .head .body{margin-top:26px}
 .faqs{border-top:1px solid var(--line)}.faqs details{border-bottom:1px solid var(--line)}
 .faqs summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;cursor:pointer;list-style:none}.faqs summary::-webkit-details-marker{display:none}
-.faqs summary::after{content:"+";flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:6px;background:#ffffff14;font:400 18px/1 var(--mono);transition:background .35s,color .35s}
+.faqs summary::after{content:"+";flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:6px;background:#17131112;font:400 18px/1 var(--mono);transition:background .35s,color .35s}
 .faqs [open] summary::after{content:"−";background:var(--acc);color:var(--ink)}
 .faqs h3{font-size:clamp(20px,1.8vw,27px);line-height:1.15;font-weight:600;font-stretch:112%;letter-spacing:-.03em}
-.faqs p{max-width:62ch;padding:0 56px 28px 0;font-size:16.5px;line-height:1.6;color:#d3cbc2}
+.faqs p{max-width:62ch;padding:0 56px 28px 0;font-size:16.5px;line-height:1.6;color:#47413b}
 
 /* contact */
 .contact{background:var(--acc);--dim:#3a1a0e;--line:#17131150}

@@ -1,4 +1,4 @@
-// /work/ only needs the menu, the buttons and the reveals. The projects are already in the page (src/render.js).
+// /work/, /blog/ and /about/ only need the menu, the buttons and the reveals. The projects are already in the page (src/render.js).
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const root = document.documentElement, nav = $('#nav'), burger = $('#burger'), mnav = $('#mnav');
@@ -39,8 +39,9 @@ $$('[data-split]').forEach(el => {
   el.innerHTML = [...el.childNodes].map(n => (n.nodeName === 'BR' ? '<br>' : wrap(n.textContent, n.nodeType === 3 ? 'span' : n.tagName.toLowerCase()))).join('');
 });
 $$('.clip').forEach((el, i) => { el.classList.add('drop'); el.style.setProperty('--d', `${(i % 3) * 0.09}s`); });
+$$('.nt, .ab').forEach(el => el.classList.add('rv'));
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-$$('[data-split], .drop').forEach(el => io.observe(el));
+$$('[data-split], .drop, .rv').forEach(el => io.observe(el));
 
 /* filter */
 const tabs = $$('#filter button');
