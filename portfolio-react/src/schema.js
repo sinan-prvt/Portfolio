@@ -1,5 +1,5 @@
 // JSON-LD for the home page, built from the same data as the visible content.
-import { FEATURED, SIDE, SERVICES, FAQ } from './data.js';
+import { FEATURED, SIDE, AGENCY, SERVICES, FAQ } from './data.js';
 
 const SITE = 'https://mohamedsinan.tech';
 const ME = { '@id': `${SITE}/#person` };
@@ -32,5 +32,20 @@ export const homeSchema = {
       })),
     },
     { '@type': 'FAQPage', '@id': `${SITE}/#faq`, mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ],
+};
+
+// JSON-LD for /work/. Agency projects are listed without a creator, the credit stays with the agency.
+export const workSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage', '@id': `${SITE}/work/#page`, url: `${SITE}/work/`, name: 'All projects by Mohamed Sinan', isPartOf: { '@id': `${SITE}/#website` }, about: ME,
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: [...FEATURED, ...AGENCY.flatMap(g => g.items), ...SIDE].map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: p.live || p.code })),
+      },
+    },
+    { '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ['Work', '/work/']].map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + path })) },
   ],
 };

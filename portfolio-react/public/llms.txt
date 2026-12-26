@@ -10,6 +10,7 @@
 - [E-commerce and WordPress development](https://mohamedsinan.tech/services/ecommerce-wordpress-developer/): WordPress, WooCommerce and Shopify developer in Kerala, India. Custom themes, online stores, Razorpay payments and WhatsApp ordering that are easy to run.
 
 ## Projects
+- [All projects](https://mohamedsinan.tech/work/): every product, client website and side build
 - [Resiko](https://resiko.app/): AI resume optimization agent (LangGraph, FastAPI, Groq, React, PostgreSQL)
 - [Aivent](https://github.com/sinan-prvt/Aivent_frontend): event platform with microservices and AI planning (Django, DRF, React, Docker)
 - [Hopyfy Cart](https://github.com/sinan-prvt/Hopyfy_Cart): multi-vendor store (React, DRF, Razorpay)
