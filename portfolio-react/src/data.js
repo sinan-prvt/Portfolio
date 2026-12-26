@@ -2,18 +2,21 @@
 export const FEATURED = [
   {
     c: '#ff4d73', name: 'Resiko', kind: 'AI resume optimization agent', cat: 'AI · Full stack', img: '/assets/resiko.webp',
+    short: 'Scores a resume against a job description, then improves it in a loop.',
     desc: 'Scores a resume against a job description, then improves it in a loop. ATS scoring, cover letters, missing-skills analysis and a builder with 9 templates, streamed live over SSE.',
     tags: ['React', 'FastAPI', 'LangGraph', 'Groq', 'PostgreSQL'],
     live: 'https://resiko.app/', code: 'https://github.com/agenitic-lab/Resume-Agent',
   },
   {
     c: '#3f63ff', name: 'Aivent', kind: 'Universal event operating system', cat: 'Microservices', img: '/assets/aivent.webp',
+    short: 'Event planning, vendor coordination and live operations in one place.',
     desc: 'Event planning, vendor coordination and live operations in one place. AI planning on a Hybrid RAG engine, WebSocket chat, payments, and dashboards for admins, vendors and customers.',
     tags: ['Django', 'DRF', 'React', 'Docker', 'Kubernetes', 'LangChain'],
     code: 'https://github.com/sinan-prvt/Aivent_frontend',
   },
   {
     c: '#ffc94a', name: 'Hopyfy Cart', kind: 'Scalable multi-vendor store', cat: 'E-commerce', img: '/assets/hopyfycart.webp',
+    short: 'Multi-vendor online store with integrated payments.',
     desc: 'An e-commerce platform with multi-vendor support, integrated payments and a streamlined shopping experience.',
     tags: ['React', 'DRF', 'Razorpay'],
     code: 'https://github.com/sinan-prvt/Hopyfy_Cart',

@@ -20,7 +20,8 @@ let toolNo = 0;
 html.kit = Object.entries(GROUP).map(([g, [title, label]]) => { const list = TOOLS.filter(t => t[1] === g); return `<div class="bench"><h3>${title}<small>${pad(list.length)}</small></h3><ul>${list.map(([n]) => `<li class="${g}"><div class="tt"><span>${n}</span><small>${label} · ${pad(++toolNo)}</small></div></li>`).join('')}</ul></div>`; }).join('');
 const clips = AGENCY.flatMap((g, k) => g.items.map(p => ({ ...p, re: k ? 'In-house' : 'Client site' })));
 html.filed = `${pad(clips.length)} / ${pad(clips.length)}`;
-html.clips = clips.map((p, i) => `<a class="clip" href="${p.live}" ${ext}><span class="tape"></span><span class="paper-cut"><span class="ch-top"><span>No. ${pad(i + 1)}</span><span>Re: ${p.re}</span></span><img decoding="async" src="${p.img}" alt="${p.name} website, ${p.kind}" loading="lazy" width="1200" height="676"><strong>${p.name}<i aria-hidden="true">↗</i></strong><span class="cp">${p.desc}</span><small>${p.kind}</small></span></a>`).join('');
+const clip = (p, i) => `<a class="clip${p.group ? ' wk' : ''}"${p.group ? ` data-group="${p.group}"` : ''} href="${p.live || p.code}" ${ext}><span class="tape"></span><span class="paper-cut"><span class="ch-top"><span>No. ${pad(i + 1)}</span><span>Re: ${p.re}</span></span><img decoding="async" src="${p.img}" alt="${p.name} website, ${p.kind}" loading="lazy" width="1200" height="676"><strong>${p.name}<i aria-hidden="true">↗</i></strong><span class="cp">${p.short || p.desc}</span><small>${p.kind}</small></span></a>`;
+html.clips = clips.map(clip).join('');
 html.reelAll = pad(SIDE.length);
 const frames = SIDE.map((p, i) => `<article><p class="edge" aria-hidden="true">MS-16 ▸ ${pad(i + 1)}A</p><a class="im" href="${p.live || p.code}" ${ext} aria-label="Open ${p.name}"><img decoding="async" fetchpriority="low" src="${p.img}" alt="${p.name}, ${p.kind}: screenshot" width="1350" height="612"><span>Open</span></a><h3>${p.name}</h3><p class="k">${p.kind}</p><p class="d">${p.desc}</p><div class="row"><div class="st">${p.stack.map(t => `<span>${t}</span>`).join('')}</div><div class="links">${p.live ? `<a href="${p.live}" ${ext}>Live</a>` : ''}${p.code ? `<a href="${p.code}" ${ext}>Code</a>` : ''}</div></div><p class="edge r" aria-hidden="true">${pad(i + 1)}A ◂ MS-16</p></article>`).join('');
 html.film = `<div class="lead" aria-hidden="true"><b>${SIDE.length}</b><strong>The side reel</strong><small>16 mm · ${SIDE.length} frames</small></div>` + frames + '<div class="tail" aria-hidden="true"><small>End of reel</small></div>';
@@ -31,10 +32,13 @@ const DOODLE = [
 html.notes = '<i class="margin" id="margin"></i>' + NOTES.map((p, i) => `<a class="nt" href="${p.href}"><span class="ddl">${i % 3 === 1 ? '' : DOODLE[i % 3]}</span><time>${i % 3 === 1 ? DOODLE[1] : ''}${p.date}</time><span class="tx"><strong>${p.title}</strong><span>${p.desc}</span></span><span class="tg">${p.tag}</span><span class="mn">${p.min} min</span><span class="pin"><img decoding="async" src="${p.img}" alt="" loading="lazy"></span><span class="sq">${GO}</span></a>`).join('');
 html.faqs = FAQ.map(([q, a]) => `<details><summary><h3>${q}</h3></summary><p>${a}</p></details>`).join('');
 
-// The /work/ page: every project, laid out in full.
+// The /work/ page: every project as a clipping, the same as the agency section on the home page.
+const all = [
+  ...FEATURED.map(p => ({ ...p, group: 'selected', re: 'Selected' })),
+  ...clips.map(p => ({ ...p, group: 'agency' })),
+  ...SIDE.map(p => ({ ...p, group: 'builds', re: 'Side project' })),
+];
 export const workHtml = {
-  jump: [['featured', 'Selected', FEATURED], ['agency', 'Agency', clips], ['builds', 'More builds', SIDE]].map(([id, label, list]) => `<a href="#${id}">${label}<b>${pad(list.length)}</b></a>`).join(''),
-  featuredList: FEATURED.map((p, i) => `<article class="wk"><a class="wk-shot" style="--c:${p.c}" href="${p.live || p.code}" ${ext} aria-label="Open ${p.name}"><span>Frame ${pad(i + 1)}A</span><img decoding="async" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} src="${p.img}" alt="${p.name}, ${p.kind}: home page screenshot" width="1350" height="612"></a><div class="wk-info"><div><h2>${p.name}</h2><p class="k">${p.kind}</p></div><div><p class="d">${p.desc}</p><p class="t">${p.tags.join(' · ')}</p></div><div class="go"><span class="badge">${p.cat}</span><div class="acts">${p.live ? btn(p.live, 'Live site', 'acc') : ''}${btn(p.code, 'Source code', p.live ? '' : 'acc')}</div></div></div></article>`).join(''),
-  clips: html.clips,
-  'builds-list': frames.replaceAll('fetchpriority="low"', 'loading="lazy"'),
+  filter: [['', 'All'], ['selected', 'Selected'], ['agency', 'CreativHeads Agency'], ['builds', 'Side projects']].map(([g, label]) => `<button type="button" data-group="${g}" aria-pressed="${!g}">${label}</button>`).join(''),
+  projects: all.map(clip).join(''),
 };
