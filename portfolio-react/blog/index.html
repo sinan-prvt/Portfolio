@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#171311">
+<meta name="theme-color" content="#f1ece4">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mohamed Sinan">
 <meta property="og:title" content="Blog | Mohamed Sinan">
@@ -55,53 +55,50 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500&family=Mona+Sans:wdth,wght@100..125,400..900&display=swap">
-<link rel="stylesheet" href="/src/content.css">
+<link rel="stylesheet" href="/src/style.css">
+<link rel="stylesheet" href="/src/work.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="/"><i></i>Mohamed Sinan</a>
-    <nav class="menu" aria-label="Primary"><a href="/">Home</a><a href="/work/">Work</a><a href="/services/">Services</a><a href="/blog/" aria-current="page">Blog</a><a href="/#contact">Contact</a></nav>
-    <a class="btn pri" href="/#contact">Get a quote</a>
-  </div>
+<a class="skip" href="#projects">Skip to articles</a>
+<div class="shutter" aria-hidden="true"><i></i><i></i></div>
+<header class="nav" id="nav">
+  <a class="brand" href="/"><i></i><span>Mohamed Sinan</span></a>
+  <nav class="menu" aria-label="Primary"><a href="/work/">Work</a><a href="/about/">About</a><a href="/#services">Services</a><a href="/#resume">Resume</a><a class="on" href="/blog/" aria-current="page">Writing</a><a href="/#contact">Contact</a></nav>
+  <div class="nav-end"><span class="live" title="Taking freelance projects"></span><a class="btn acc" href="/#contact"><span>Get a quote</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></i></a>
+  <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span><i></i><i></i></span>Menu</button></div>
 </header>
+<div class="mnav" id="mnav" inert>
+  <a href="/work/">Work</a><a href="/about/">About</a><a href="/#services">Services</a><a href="/#resume">Resume</a><a class="on" href="/blog/" aria-current="page">Writing</a><a href="/#contact">Contact</a>
+  <p><a href="https://www.linkedin.com/in/mohamedsinann" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/sinan-prvt" target="_blank" rel="noopener">GitHub</a></p>
+</div>
 
-<main class="wrap">
-  <div class="head">
-    <ol class="crumbs"><li><a href="/">Home</a></li><li>Blog</li></ol>
-    <h1>Notes on Django, AI agents &amp; <span class="serif">shipping</span>.</h1>
-    <p class="lede">Practical write-ups from the projects I build: backend performance, agentic AI with LangGraph, React frontends and working with clients as a freelance developer.</p>
-  </div>
+<main id="top">
+  <section class="wk-top">
+    <div class="wrap">
+      <h1 class="h2" data-split>Notes from<br>the <mark>studio.</mark></h1>
+      <p class="body">Practical write-ups on Django, AI agents, React and hiring a developer, from the projects I build.</p>
+    </div>
+  </section>
 
-  <ul class="posts">
-    <li><a href="/blog/best-web-developer-kerala/">
-      <time datetime="2026-12-26">26 Dec 2026</time>
-      <h2>How to find the best web developer in Kerala</h2>
-      <p>Seven checks to make before you pay: live work, ownership, quotes, and whether you need a freelancer, an agency or a website builder.</p>
-      <span class="kw">Hiring · Kerala · Small business</span>
-    </a></li>
-    <li><a href="/blog/langgraph-fastapi-ai-agent-sse/">
-      <time datetime="2026-10-04">4 Oct 2026</time>
-      <h2>Building an AI agent with LangGraph, FastAPI and SSE</h2>
-      <p>The loop-based agent pattern behind Resiko: score, rewrite, re-score, and stream every step to React with Server-Sent Events.</p>
-      <span class="kw">LangGraph · FastAPI · SSE · React</span>
-    </a></li>
-    <li><a href="/blog/django-rest-api-performance-checklist/">
-      <time datetime="2026-10-04">4 Oct 2026</time>
-      <h2>Django REST Framework performance: a practical checklist</h2>
-      <p>Measure first, kill N+1 queries, index, paginate, cache and push slow work to Celery. The order I work in when an API needs to be faster.</p>
-      <span class="kw">Django · DRF · PostgreSQL · Celery</span>
-    </a></li>
-    <li><a href="/blog/hire-freelance-django-developer/">
-      <time datetime="2026-10-04">4 Oct 2026</time>
-      <h2>Hiring a freelance Django developer: a practical guide</h2>
-      <p>How to write the brief, fixed price vs hourly, questions to ask and red flags to watch for, from the developer's side of the table.</p>
-      <span class="kw">Freelancing · Hiring · Django</span>
-    </a></li>
-  </ul>
+  <section class="wk-main" id="projects" aria-label="Articles">
+    <div class="wrap"><div class="notes" id="notes"></div></div>
+  </section>
+
+  <section class="contact wk-cta pad">
+    <div class="wrap split"><h2 class="h2" data-split>Have a project<br>in mind?</h2><a class="btn ink" href="/#contact"><span>Start a project</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></i></a></div>
+  </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Mohamed Sinan Tharammal · Kerala, India</span><nav aria-label="Footer"><a href="/">Home</a><a href="/work/">Work</a><a href="/services/">Services</a><a href="/web-developer-malappuram/">Web developer in Malappuram</a><a href="/blog/">Blog</a><a href="https://github.com/sinan-prvt" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/mohamedsinann" target="_blank" rel="noopener">LinkedIn</a></nav></div></footer>
-<a class="wa" id="wa" href="https://wa.me/919400850450?text=Hi%20Sinan%2C%20I%20saw%20your%20portfolio%20and%20I%20need%20a%20website." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>WhatsApp</span></a>
+<footer class="foot dark" id="foot">
+  <div class="wrap"><div class="foot-cols">
+    <div><small>Work</small><a href="https://resiko.app/" target="_blank" rel="noopener">Resiko<small>AI · Full stack</small></a><a href="https://github.com/sinan-prvt/Aivent_frontend" target="_blank" rel="noopener">Aivent<small>Microservices</small></a><a href="https://github.com/sinan-prvt/Hopyfy_Cart" target="_blank" rel="noopener">Hopyfy Cart<small>E-commerce</small></a></div>
+    <div class="ar"><small>Pages</small><a href="/work/">All work</a><a href="/about/">About</a><a href="/services/">Services</a><a href="/web-developer-malappuram/">Web developer in Malappuram</a><a href="/#resume">Resume</a><a href="/blog/">Writing</a><a href="/#faq">Questions</a><a href="/#contact">Contact</a></div>
+    <div class="ar out"><small>Elsewhere</small><a href="https://github.com/sinan-prvt" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/mohamedsinann" target="_blank" rel="noopener">LinkedIn</a><a href="/Mohamed_Sinan_FullStack.pdf" target="_blank" rel="noopener">Resume (PDF)</a></div>
+  </div>
+  <div class="foot-end"><span>© 2026 Mohamed Sinan Tharammal</span><span class="lt">Local time <b data-clock>--:--</b> · Kerala</span><a href="#top">Back to top ↑</a></div></div>
+</footer>
+<a class="wa on" id="wa" href="https://wa.me/919400850450?text=Hi%20Sinan%2C%20I%20saw%20your%20portfolio%20and%20I%20need%20a%20website." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>WhatsApp</span></a>
+<script type="module" src="/src/work.js"></script>
 </body>
 </html>
