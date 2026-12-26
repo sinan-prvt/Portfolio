@@ -73,7 +73,7 @@ export const NOTES = [
 
 // Questions people (and AI assistants) ask. Shown on the page and used in the structured data, so keep every answer true.
 export const FAQ = [
-  ['Who is Mohamed Sinan?', 'Mohamed Sinan Tharammal, also written Mohamed Sinan T, is a Python full stack developer from Malappuram, Kerala, India. He builds backends with Django and FastAPI, interfaces with React, and AI agents with LangGraph. He works as a web developer at CreativHeads Agency and has shipped 11 projects, including Resiko, an AI resume optimization agent.'],
+  ['Who is Mohamed Sinan?', 'Mohamed Sinan Tharammal, also written Mohamed Sinan T, is a freelance web developer in Malappuram, Kerala. He builds business websites, online stores and web apps, using Django, FastAPI and React, and AI agents with LangGraph. He works as a web developer at CreativHeads Agency and has shipped 11 projects, including Resiko, an AI resume optimization agent.'],
   ['Is he a web developer or a software developer?', 'Both. He is a full stack web and software developer based in Malappuram, Kerala. He builds websites and online stores, and the software behind them: APIs, databases, dashboards and AI features.'],
   ['Is he available for freelance work?', 'Yes. He takes on freelance website, online store and web app projects, working remotely from Kerala (UTC+5:30) with clients anywhere. The working day overlaps with the Gulf and Europe, and a morning or evening call works for the US.'],
   ['What can he build?', 'REST APIs and backends in Django, Django REST Framework and FastAPI, full-stack web apps with React, AI agents and RAG features with LangGraph and LangChain, and online stores with WooCommerce, Shopify or a custom Django backend.'],
