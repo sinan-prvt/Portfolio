@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#171410">
+<meta name="theme-color" content="#f1ece4">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mohamed Sinan">
 <meta property="og:locale" content="en_IN">
@@ -33,9 +33,9 @@
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<a class="skip" href="#featured">Skip to projects</a>
+<a class="skip" href="#projects">Skip to projects</a>
 <div class="shutter" aria-hidden="true"><i></i><i></i></div>
-<header class="nav onink" id="nav">
+<header class="nav" id="nav">
   <a class="brand" href="/"><i>S</i><span>Mohamed Sinan</span></a>
   <nav class="menu" aria-label="Primary"><a class="on" href="/work/" aria-current="page">Work</a><a href="/#about">About</a><a href="/#services">Services</a><a href="/#resume">Resume</a><a href="/#writing">Writing</a><a href="/#contact">Contact</a></nav>
   <div class="nav-end"><span class="live" title="Taking freelance projects"></span><a class="btn acc" href="/#contact"><span>Get a quote</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></i></a>
@@ -47,31 +47,16 @@
 </div>
 
 <main id="top">
-  <section class="wk-top dark">
+  <section class="wk-top">
     <div class="wrap">
-      <span class="tag"><i></i>All work</span>
-      <h1 class="h2" data-split>Every project,<br>in one <em>place</em>.</h1>
-      <p class="body">Products, client websites and side builds. Open any of them and click around.</p>
-      <nav class="wk-jump" id="jump" aria-label="Project groups"></nav>
+      <h1 class="h2" data-split>My <em>work</em>.</h1>
+      <p class="body">Products, client websites and side projects.</p>
+      <div class="wk-jump" id="filter" role="group" aria-label="Filter projects"></div>
     </div>
   </section>
 
-  <section class="wk-main dark" id="featured" aria-label="Selected work">
-    <div class="wrap" id="featuredList"></div>
-  </section>
-
-  <section class="agency paper pad" id="agency">
-    <div class="wrap">
-      <div class="head split"><div><span class="tag"><i></i>Agency work</span><h2 class="h2" data-split>On the job at<br><mark>CreativHeads.</mark></h2></div><p class="body">Client websites and in-house products from my work at the agency.</p></div>
-      <div class="clips" id="clips"></div>
-    </div>
-  </section>
-
-  <section class="wk-side dark2 pad" id="builds">
-    <div class="wrap">
-      <div class="head split"><div><span class="tag"><i></i>More builds</span><h2 class="h2" data-split>Side projects<br>and <em>experiments</em>.</h2></div><a class="btn" href="https://github.com/sinan-prvt" target="_blank" rel="noopener"><span>Visit my GitHub</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></i></a></div>
-      <div class="film wk-film" id="builds-list"></div>
-    </div>
+  <section class="wk-main" aria-label="Projects">
+    <div class="wrap clips wk-clips" id="projects"></div>
   </section>
 
   <section class="contact wk-cta pad">

@@ -1,42 +1,26 @@
-/* /work/: every project in full. Loaded after style.css and built from the same parts. */
-.wk-top{padding-block:clamp(120px,12vw,180px) clamp(36px,4vw,56px)}
-.wk-top h1{font-size:clamp(42px,6.6vw,108px)}
-.wk-top .body{margin-top:24px;font-size:18px}
-.wk-jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
-.wk-jump a{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;font-weight:600;font-size:14.5px;transition:background .3s,color .3s}
-.wk-jump b{font:400 12px/1 var(--mono);color:var(--acc)}
-.wk-jump a:hover{background:#ffffff14}
+/* /work/: every project as a taped clipping, .clip in style.css. Loaded after style.css. */
+body{background:var(--paper)}
+/* solid menu, so headings don't show through it */
+.menu,.nav.solid .brand{background:#f6f2ec}
+.wk-top{padding-block:clamp(120px,10vw,150px) clamp(32px,3.4vw,48px)}
+.wk-top h1{margin-top:0;font-size:clamp(42px,5vw,80px)}
+.wk-top .body{margin-top:16px;font-size:18px}
+.wk-jump{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:24px}
+.wk-jump button{min-height:44px;padding:0;border:0;border-bottom:2px solid #0000;background:none;font-weight:600;font-size:16px;color:var(--dim)}
+.wk-jump button:hover{color:var(--ink)}
+.wk-jump [aria-pressed=true]{color:var(--ink);border-color:var(--acc)}
 
-.wk-main{padding-bottom:clamp(80px,9.4vw,136px)}
-.wk+.wk{margin-top:clamp(56px,7vw,104px)}
-.wk-shot{position:relative;display:grid;place-items:center;overflow:hidden;border-radius:4px;padding:clamp(48px,5vw,76px) 5%;background:radial-gradient(120% 100% at 30% 0,color-mix(in srgb,var(--c) 82%,#fff),var(--c))}
-.wk-shot img{width:100%;max-width:1120px;height:auto;border-radius:8px;box-shadow:0 30px 50px -24px #17131199,0 0 0 1px #17131114;transition:transform 1s var(--ease)}
-.wk-shot span{position:absolute;left:12px;top:12px;font:400 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.1em;padding:7px 10px;border-radius:4px;background:#171311c9;color:#fff}
-@media(hover:hover){.wk-shot:hover img{transform:scale(1.025)}}
-.wk-info{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.35fr) auto;gap:16px 32px;margin-top:24px}
-.wk-info h2{font-size:clamp(30px,3.4vw,56px);line-height:.98;font-weight:720;font-stretch:115%;letter-spacing:-.04em}
-.wk-info .k{margin-top:10px}
-.wk-info .d{font-size:16px;line-height:1.5;color:#d8d0c7;max-width:60ch}
-.wk-info .t{font:400 12px/1.6 var(--mono);color:var(--dim);margin-top:10px}
-.wk-info .go{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
-.wk-info .acts{margin:0;flex-wrap:nowrap}
-
-/* the film strip from the home page, cut into a grid */
-.film.wk-film{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px;width:auto;margin:0;padding:0;background:none}
-.wk-film::before,.wk-film::after{display:none}
-.film.wk-film article{display:flex;flex-direction:column;width:auto;padding:10px 14px;border:0;border-radius:4px;background:#0d0b0a}
-.wk-film .d{flex:1}
+.wk-main{padding-bottom:clamp(72px,8vw,120px)}
+/* same size for all of them, only the tilt changes */
+.wk-clips{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(34px,3.4vw,50px) clamp(10px,1.2vw,18px)}
+.wk-clips .clip.clip:nth-child(n){grid-column:auto;width:auto;margin:0}
+.wk-clips .clip:nth-child(6n+1){--r:-2.4deg}.wk-clips .clip:nth-child(6n+2){--r:1.8deg}.wk-clips .clip:nth-child(6n+3){--r:-1.4deg}.wk-clips .clip:nth-child(6n+4){--r:1.6deg}.wk-clips .clip:nth-child(6n+5){--r:-1.8deg}.wk-clips .clip:nth-child(6n){--r:2.2deg}
+.wk[hidden]{display:none}
+.wk-clips .paper-cut{display:flex;flex-direction:column;height:100%}
+.wk-clips .clip small{margin-top:auto}
 
 .wk-cta .split{align-items:center}.wk-cta .h2{margin:0;font-size:clamp(42px,6vw,96px)}
 .foot .foot-cols{border-top:0}
 
-@media(max-width:900px){
-  .wk-info{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
-  .wk-info .go{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between}
-}
-@media(max-width:600px){
-  .wk-shot{padding:44px 14px 22px}
-  .wk-info{grid-template-columns:minmax(0,1fr)}
-  .wk-info .go{flex-direction:column;align-items:stretch}.wk-info .badge{align-self:flex-start}
-  .wk-cta .btn{width:100%}
-}
+@media(max-width:900px){.nav.solid .brand{background:none}.wk-clips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.wk-clips{grid-template-columns:minmax(0,1fr)}.wk-cta .btn{width:100%}}
