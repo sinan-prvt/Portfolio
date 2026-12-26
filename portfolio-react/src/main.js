@@ -56,7 +56,7 @@ ScrollTrigger.create({ start: 0, end: 'max', onUpdate: s => {
 } });
 ['work', 'about', 'services', 'resume', 'writing', 'contact'].forEach(id => ScrollTrigger.create({
   trigger: `#${id}`, start: 'top 45%', end: 'bottom 45%',
-  onToggle: s => $(`.menu a[href="#${id}"]`).classList.toggle('on', s.isActive),
+  onToggle: s => $(`.menu a[href="#${id}"], .menu a[href="/${id}/"]`).classList.toggle('on', s.isActive),
 }));
 
 /* ---------- buttons: rolling label, swapping arrow, slight magnet ---------- */
