@@ -32,6 +32,14 @@ const DOODLE = [
 export const blogHtml = { notes: '<i class="margin"></i>' + NOTES.map((p, i) => `<a class="nt" href="${p.href}"><span class="ddl">${i % 3 === 1 ? '' : DOODLE[i % 3]}</span><time>${i % 3 === 1 ? DOODLE[1] : ''}${p.date}</time><span class="tx"><strong>${p.title}</strong><span>${p.desc}</span></span><span class="tg">${p.tag}</span><span class="mn">${p.min} min</span><span class="pin"><img decoding="async" src="${p.img}" alt="" loading="lazy"></span><span class="sq">${GO}</span></a>`).join('') };
 html.faqs = FAQ.map(([q, a]) => `<details><summary><h3>${q}</h3></summary><p>${a}</p></details>`).join('');
 
+// Results: counted from the project lists, so the numbers stay right when projects are added.
+const live = [...FEATURED, ...SIDE, ...clips].filter(p => p.live).length;
+html.res = [
+  [FEATURED.length + SIDE.length, 'Projects shipped', 'From AI agents and online stores to wedding invitations.'],
+  [live, 'Live sites you can open', 'My own projects, plus sites and products from my work at CreativHeads Agency.'],
+  ['20%', 'Faster API responses', 'From query and PostgreSQL tuning during my time at Bridgeon.'],
+].map(([n, title, note]) => `<li><b>${n}</b><h3>${title}</h3><p>${note}</p></li>`).join('');
+
 // The /work/ page: every project as a clipping, the same as the agency section on the home page.
 const all = [
   ...FEATURED.map(p => ({ ...p, group: 'selected', re: 'Selected' })),
