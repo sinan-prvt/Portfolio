@@ -15,22 +15,23 @@ export const FEATURED = [
     live: 'https://resiko.app/', code: 'https://github.com/agenitic-lab/Resume-Agent',
   },
   {
-    c: '#3f63ff', name: 'Aivent', kind: 'Universal event operating system', cat: 'Microservices', img: '/assets/aivent.webp',
-    short: 'Event planning, vendor coordination and live operations in one place.',
-    desc: 'Event planning, vendor coordination and live operations in one place. AI planning on a Hybrid RAG engine, WebSocket chat, payments, and dashboards for admins, vendors and customers.',
-    tags: ['Django', 'DRF', 'React', 'Docker', 'Kubernetes', 'LangChain'],
-    code: 'https://github.com/sinan-prvt/Aivent_frontend',
+    c: '#2fa36b', name: 'Orion Resto Cafe', kind: 'Restaurant website, Tirur', cat: 'WordPress · Restaurant', img: '/assets/orion.webp',
+    short: 'Restaurant site with the full menu, directions and table booking on WhatsApp.',
+    desc: 'A restaurant in Tirur, Kerala. Visitors can browse the menu by category, see the opening hours, get directions and book a table on WhatsApp.',
+    tags: ['WordPress', 'Elementor', 'WhatsApp booking'],
+    live: 'https://orionrestocafe.com/',
   },
   {
-    c: '#ffc94a', name: 'Hopyfy Cart', kind: 'Scalable multi-vendor store', cat: 'E-commerce', img: '/assets/hopyfycart.webp',
-    short: 'Multi-vendor online store with integrated payments.',
-    desc: 'An e-commerce platform with multi-vendor support, integrated payments and a streamlined shopping experience.',
-    tags: ['React', 'DRF', 'Razorpay'],
-    code: 'https://github.com/sinan-prvt/Hopyfy_Cart',
+    c: '#a8cf3a', name: 'Eranad Traders', kind: 'Ayurvedic raw materials supplier', cat: 'WordPress · Business', img: '/assets/eranad.webp',
+    short: 'Supplier website with product categories and bulk quote requests.',
+    desc: 'A Kerala supplier of herbs, spices and Ayurvedic raw materials. Buyers can look through the product categories and ask for a bulk quote by form, phone or WhatsApp.',
+    tags: ['WordPress', 'Elementor', 'WhatsApp'],
+    live: 'https://eranadtraders.com/',
   },
 ];
 
 export const SIDE = [
+  { name: 'Ryvost', kind: 'Creative studio website', img: '/assets/ryvost.webp', stack: ['WordPress', 'Elementor'], desc: 'Studio site with a full-screen landscape hero, project pages, services and a blog.', live: 'https://ryvost.com/' },
   { name: 'SKSSF Puthupparamba', kind: 'Community website', img: '/assets/skssf.webp', stack: ['Django', 'PostgreSQL', 'Docker'], desc: 'Website for a student federation unit, with programs, gallery, donations and a dashboard for its admins.', live: 'https://www.skssfputhupparamba.in/' },
   { name: 'Chilavu', kind: 'Expense tracker', img: '/assets/chilavu.webp', stack: ['Django', 'DRF', 'PostgreSQL'], desc: 'Installable expense tracker with budgets, savings goals, loans, recurring entries and CSV export.', live: 'https://chilavu.vercel.app/', code: 'https://github.com/sinan-prvt/Chilavu' },
   // Concept sites: the brands are made up. Only Ottrah has a public repo.
@@ -41,6 +42,8 @@ export const SIDE = [
   { name: 'Ottrah Parfums', kind: '3D perfume house concept', img: '/assets/ottrah.webp', stack: ['Three.js', 'GSAP', 'Vite'], desc: 'Ten scents and one 3D bottle that travels through the whole page as you scroll.', live: 'https://sinan-prvt.github.io/ottrah/', code: 'https://github.com/sinan-prvt/ottrah' },
   { name: 'Amal & Samrin', kind: 'Wedding invitation', img: '/assets/amal.webp', stack: ['React 19', 'Vite', 'Framer Motion'], desc: 'Wedding invitation that opens from a wax-sealed envelope, with music, countdown and guest love taps.', live: 'https://amal-samrin-wedding.vercel.app/', code: 'https://github.com/sinan-prvt/Amal-Samrin-Wedding' },
   { name: 'Raeza & Ashwin', kind: 'Wedding invitation', img: '/assets/raeza.webp', stack: ['React 19', 'Vite', 'CSS'], desc: 'Dark and gold wedding reception invitation with a countdown, photo gallery and venue map.', live: 'https://raeza-ashwin-wedding.vercel.app/', code: 'https://github.com/sinan-prvt/Raeza-Ashwin-Wedding' },
+  { name: 'Aivent', kind: 'Event planning platform', img: '/assets/aivent.webp', stack: ['Django', 'React', 'Kubernetes'], desc: 'Event planning, vendor coordination and live operations, with AI planning, chat and payments.', code: 'https://github.com/sinan-prvt/Aivent_frontend' },
+  { name: 'Hopyfy Cart', kind: 'Multi-vendor online store', img: '/assets/hopyfycart.webp', stack: ['React', 'DRF', 'Razorpay'], desc: 'E-commerce platform with multi-vendor support, payments and a simple shopping flow.', code: 'https://github.com/sinan-prvt/Hopyfy_Cart' },
   { name: 'SM Footwear', kind: 'Premium digital catalog', img: '/assets/smfootware.webp', stack: ['React', 'Django', 'Supabase'], desc: 'Mobile-first storefront and inventory with live search and WhatsApp deep-linking.', live: 'https://sm-footware-store.vercel.app/', code: 'https://github.com/sinan-prvt/SmFootware' },
   { name: 'SpeakWell', kind: 'English academy website', img: '/assets/speakwell.webp', stack: ['React 19', 'Vite', 'CSS'], desc: 'Promo site with a 3D tilt card, animated counters and WhatsApp enrollment.', live: 'https://speakwellenglish.vercel.app/', code: 'https://github.com/sinan-prvt/SpeakWell' },
   { name: 'Taskio', kind: 'Full-stack task manager', img: '/assets/taskio.webp', stack: ['React', 'Django', 'JWT'], desc: 'Task dashboard with optimistic updates, filtering, sorting and CSV export.', live: 'https://taskio-ecru.vercel.app/', code: 'https://github.com/sinan-prvt/task-management-system' },
@@ -94,7 +97,7 @@ export const PROFILE = {
     ['Based in', 'Malappuram, Kerala, India'],
     ['Works at', 'CreativHeads Agency'],
     ['Main tools', 'Python, Django, FastAPI, React, WordPress, Shopify, LangGraph'],
-    ['Projects shipped', '18'],
+    ['Projects shipped', '21'],
   ],
   jobs: [['CreativHeads Agency', 'Web Developer', 'July 2026 to now'], ['Bridgeon', 'Software Developer Intern', 'May 2025 to July 2026']],
   study: [['Indira Gandhi National Open University (IGNOU)', 'Bachelor of Computer Applications', 'July 2025 to now'], ['PKMMHSS Edarikode', 'Higher Secondary Education', '2023 to 2025']],
@@ -102,7 +105,7 @@ export const PROFILE = {
 
 // Questions people (and AI assistants) ask. Shown on the page and used in the structured data, so keep every answer true.
 export const FAQ = [
-  ['Who is Mohamed Sinan?', 'Mohamed Sinan Tharammal, also written Mohamed Sinan T, is a freelance web developer in Malappuram, Kerala. He builds business websites, online stores and web apps, using Django, FastAPI and React, and AI agents with LangGraph. He works as a web developer at CreativHeads Agency and has shipped 18 projects, including Chirago, a website builder for local businesses, and Resiko, an AI resume optimization agent.'],
+  ['Who is Mohamed Sinan?', 'Mohamed Sinan Tharammal, also written Mohamed Sinan T, is a freelance web developer in Malappuram, Kerala. He builds business websites, online stores and web apps, using Django, FastAPI and React, and AI agents with LangGraph. He works as a web developer at CreativHeads Agency and has shipped 21 projects, including Chirago, a website builder for local businesses, and Resiko, an AI resume optimization agent.'],
   ['Is he a web developer or a software developer?', 'Both. He is a full stack web and software developer based in Malappuram, Kerala. He builds websites and online stores, and the software behind them: APIs, databases, dashboards and AI features.'],
   ['Is he available for freelance work?', 'Yes. He takes on freelance website, online store and web app projects, working remotely from Kerala (UTC+5:30) with clients anywhere. The working day overlaps with the Gulf and Europe, and a morning or evening call works for the US.'],
   ['What can he build?', 'REST APIs and backends in Django, Django REST Framework and FastAPI, full-stack web apps with React, AI agents and RAG features with LangGraph and LangChain, and online stores with WooCommerce, Shopify or a custom Django backend.'],

@@ -16,6 +16,9 @@
 - [All projects](https://mohamedsinan.tech/work/): every product, client website and side build
 - [Chirago](https://chiragoo.vercel.app/): website builder for local businesses, with GST invoices and loyalty cards (React, TypeScript, Django, DRF, Razorpay)
 - [Resiko](https://resiko.app/): AI resume optimization agent (LangGraph, FastAPI, Groq, React, PostgreSQL)
+- [Orion Resto Cafe](https://orionrestocafe.com/): restaurant website in Tirur with menu and WhatsApp booking (WordPress, Elementor)
+- [Eranad Traders](https://eranadtraders.com/): Ayurvedic raw materials supplier with product categories and bulk quote requests (WordPress, Elementor)
+- [Ryvost](https://ryvost.com/): creative studio website (WordPress, Elementor)
 - [Aivent](https://github.com/sinan-prvt/Aivent_frontend): event platform with microservices and AI planning (Django, DRF, React, Docker)
 - [Hopyfy Cart](https://github.com/sinan-prvt/Hopyfy_Cart): multi-vendor store (React, DRF, Razorpay)
 
