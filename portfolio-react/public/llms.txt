@@ -5,6 +5,12 @@
 ## About
 - [About Mohamed Sinan Tharammal](https://mohamedsinan.tech/about/): who he is, experience, education, projects and official profiles
 
+## Official profiles
+- [Website](https://mohamedsinan.tech/): mohamedsinan.tech
+- [LinkedIn](https://www.linkedin.com/in/mohamedsinann): mohamedsinann
+- [GitHub](https://github.com/sinan-prvt): sinan-prvt
+- [Instagram](https://www.instagram.com/your.sinan/): your.sinan
+
 ## Services
 - [Web and software developer in Malappuram, Kerala](https://mohamedsinan.tech/web-developer-malappuram/): Mohamed Sinan is a web and software developer in Malappuram, Kerala, building business websites, online stores, custom software and AI features.
 - [Django & FastAPI backend development](https://mohamedsinan.tech/services/django-fastapi-developer/): Freelance Django and FastAPI developer in Kerala, India. REST APIs, payments, auth and performance work, built, tested and documented for clients worldwide.
@@ -30,5 +36,3 @@
 
 ## Contact
 - [Contact form](https://mohamedsinan.tech/#contact)
-- [LinkedIn](https://www.linkedin.com/in/mohamedsinann)
-- [GitHub](https://github.com/sinan-prvt)

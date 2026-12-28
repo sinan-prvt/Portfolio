@@ -104,6 +104,9 @@ export const PROFILE = {
 };
 
 // Questions people (and AI assistants) ask. Shown on the page and used in the structured data, so keep every answer true.
+// Official profiles. The build adds these to the structured data on every page.
+export const SOCIALS = ['https://www.linkedin.com/in/mohamedsinann', 'https://github.com/sinan-prvt', 'https://www.instagram.com/your.sinan/'];
+
 export const FAQ = [
   ['Who is Mohamed Sinan?', 'Mohamed Sinan Tharammal, also written Mohamed Sinan T, is a freelance web developer in Malappuram, Kerala. He builds business websites, online stores and web apps, using Django, FastAPI and React, and AI agents with LangGraph. He works as a web developer at CreativHeads Agency and has shipped 21 projects, including Chirago, a website builder for local businesses, and Resiko, an AI resume optimization agent.'],
   ['Is he a web developer or a software developer?', 'Both. He is a full stack web and software developer based in Malappuram, Kerala. He builds websites and online stores, and the software behind them: APIs, databases, dashboards and AI features.'],
@@ -111,6 +114,7 @@ export const FAQ = [
   ['What can he build?', 'REST APIs and backends in Django, Django REST Framework and FastAPI, full-stack web apps with React, AI agents and RAG features with LangGraph and LangChain, and online stores with WooCommerce, Shopify or a custom Django backend.'],
   ['How much does a project cost?', 'It depends on the scope, so the price comes after the brief. A clear, stable scope suits a fixed price split into milestones. Open-ended work or fixes to an existing codebase suit an hourly rate.'],
   ['Can he fix or speed up an existing Django app?', 'Yes. He measures the slow endpoints first, then works through N+1 queries, indexes, pagination, caching and background jobs. At Bridgeon, query and PostgreSQL tuning improved API response time by 20%.'],
+  ['Which online profiles belong to Mohamed Sinan?', 'His official website is mohamedsinan.tech. His official profiles are LinkedIn (mohamedsinann), GitHub (sinan-prvt) and Instagram (your.sinan).'],
   ['How do I start a project with him?', 'Send a short brief on WhatsApp, through the contact form or by email: the goal, the must-have features, what already exists, and your deadline and budget range. After that come a plan, a build you can open and test, and a documented handover.'],
 ];
 

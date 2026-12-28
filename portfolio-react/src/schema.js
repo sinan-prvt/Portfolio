@@ -1,5 +1,5 @@
 // JSON-LD for the home page, built from the same data as the visible content.
-import { FEATURED, SIDE, AGENCY, SERVICES, FAQ } from './data.js';
+import { FEATURED, SIDE, AGENCY, SERVICES, FAQ, SOCIALS } from './data.js';
 
 const SITE = 'https://mohamedsinan.tech';
 const ME = { '@id': `${SITE}/#person` };
@@ -17,7 +17,15 @@ const PERSON = {
     { '@type': 'EducationalOccupationalCredential', name: 'Generative AI Mastermind', recognizedBy: { '@type': 'Organization', name: 'Outskill' } },
   ],
   knowsAbout: ['Web development', 'Software development', 'Python', 'Django', 'Django REST Framework', 'FastAPI', 'React', 'PostgreSQL', 'LangGraph', 'LangChain', 'AI agents', 'Retrieval-augmented generation', 'Docker', 'AWS', 'WooCommerce', 'Shopify'],
-  sameAs: ['https://www.linkedin.com/in/mohamedsinann', 'https://github.com/sinan-prvt'],
+  sameAs: SOCIALS,
+};
+
+// Adds the official profiles wherever a page's own JSON-LD names him, so every page points to the same person.
+export const withProfiles = node => {
+  if (Array.isArray(node)) return node.map(withProfiles);
+  if (!node || typeof node !== 'object') return node;
+  const out = Object.fromEntries(Object.entries(node).map(([k, v]) => [k, withProfiles(v)]));
+  return out['@type'] === 'Person' && out['@id'] === ME['@id'] ? { ...out, alternateName: PERSON.name, sameAs: SOCIALS } : out;
 };
 
 export const homeSchema = {
@@ -42,6 +50,7 @@ export const homeSchema = {
 export const workSchema = {
   '@context': 'https://schema.org',
   '@graph': [
+    PERSON,
     {
       '@type': 'CollectionPage', '@id': `${SITE}/work/#page`, url: `${SITE}/work/`, name: 'All projects by Mohamed Sinan', isPartOf: { '@id': `${SITE}/#website` }, about: ME,
       mainEntity: {
