@@ -64,10 +64,10 @@ export const AGENCY = [
 ];
 
 export const SERVICES = [
-  { href: '/services/ecommerce-wordpress-developer/', name: 'Websites & online stores', desc: 'Business websites and stores that are easy to run day to day.', items: ['WordPress', 'WooCommerce', 'Shopify', 'Razorpay', 'Theme work'], img: '/assets/smfootware.webp', c: '#6c8cff' },
-  { href: '/services/react-full-stack-developer/', name: 'Full-stack web apps', desc: 'React interfaces wired to the backend I build for them.', items: ['React', 'Redux', 'Tailwind CSS', 'Dashboards', 'Payments'], img: '/assets/taskio.webp', c: '#ffc94a' },
-  { href: '/services/django-fastapi-developer/', name: 'Backend & APIs', desc: 'Secure, documented REST APIs in Django, DRF and FastAPI.', items: ['Django / DRF', 'FastAPI', 'PostgreSQL', 'JWT & OAuth', 'Swagger docs'], img: '/assets/aivent.webp', c: '#ff5a2e' },
-  { href: '/services/ai-agent-developer/', name: 'AI agents', desc: 'LLM features that plan, act and check their own work.', items: ['LangGraph', 'LangChain', 'RAG', 'Groq', 'Live streaming'], img: '/assets/resiko.webp', c: '#3ddc97' },
+  { href: '/services/ecommerce-wordpress-developer/', name: 'Websites & online stores', desc: 'Business websites and stores that are easy to run day to day.', items: ['WordPress', 'WooCommerce', 'Shopify', 'Razorpay', 'Theme work'], img: '/assets/svc-stores.webp', c: '#6c8cff' },
+  { href: '/services/react-full-stack-developer/', name: 'Full-stack web apps', desc: 'React interfaces wired to the backend I build for them.', items: ['React', 'Redux', 'Tailwind CSS', 'Dashboards', 'Payments'], img: '/assets/svc-apps.webp', c: '#ffc94a' },
+  { href: '/services/django-fastapi-developer/', name: 'Backend & APIs', desc: 'Secure, documented REST APIs in Django, DRF and FastAPI.', items: ['Django / DRF', 'FastAPI', 'PostgreSQL', 'JWT & OAuth', 'Swagger docs'], img: '/assets/svc-backend.webp', c: '#ff5a2e' },
+  { href: '/services/ai-agent-developer/', name: 'AI agents', desc: 'LLM features that plan, act and check their own work.', items: ['LangGraph', 'LangChain', 'RAG', 'Groq', 'Live streaming'], img: '/assets/svc-agents.webp', c: '#3ddc97' },
 ];
 
 export const STEPS = [
