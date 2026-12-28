@@ -14,6 +14,7 @@
 
 ## Projects
 - [All projects](https://mohamedsinan.tech/work/): every product, client website and side build
+- [Chirago](https://chiragoo.vercel.app/): website builder for local businesses, with GST invoices and loyalty cards (React, TypeScript, Django, DRF, Razorpay)
 - [Resiko](https://resiko.app/): AI resume optimization agent (LangGraph, FastAPI, Groq, React, PostgreSQL)
 - [Aivent](https://github.com/sinan-prvt/Aivent_frontend): event platform with microservices and AI planning (Django, DRF, React, Docker)
 - [Hopyfy Cart](https://github.com/sinan-prvt/Hopyfy_Cart): multi-vendor store (React, DRF, Razorpay)

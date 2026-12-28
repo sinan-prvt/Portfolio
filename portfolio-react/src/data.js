@@ -1,6 +1,13 @@
 // All portfolio content that repeats lives here. Edit this file to update the site.
 export const FEATURED = [
   {
+    c: '#f5b301', name: 'Chirago', kind: 'Website builder for local businesses', cat: 'SaaS · Full stack', img: '/assets/chirago.webp',
+    short: 'Pick a template, add your details and publish a business website with its own QR code.',
+    desc: 'Local businesses pick a template, edit it with a live preview and publish a website with its own QR code. It also handles GST invoices, customer follow-ups, loyalty cards and AI-written marketing copy.',
+    tags: ['React', 'TypeScript', 'Django', 'DRF', 'Razorpay'],
+    live: 'https://chiragoo.vercel.app/', // repo is private, so no code link
+  },
+  {
     c: '#ff4d73', name: 'Resiko', kind: 'AI resume optimization agent', cat: 'AI · Full stack', img: '/assets/resiko.webp',
     short: 'Scores a resume against a job description, then improves it in a loop.',
     desc: 'Scores a resume against a job description, then improves it in a loop. ATS scoring, cover letters, missing-skills analysis and a builder with 9 templates, streamed live over SSE.',
@@ -24,7 +31,14 @@ export const FEATURED = [
 ];
 
 export const SIDE = [
+  { name: 'SKSSF Puthupparamba', kind: 'Community website', img: '/assets/skssf.webp', stack: ['Django', 'PostgreSQL', 'Docker'], desc: 'Website for a student federation unit, with programs, gallery, donations and a dashboard for its admins.', live: 'https://www.skssfputhupparamba.in/' },
   { name: 'Chilavu', kind: 'Expense tracker', img: '/assets/chilavu.webp', stack: ['Django', 'DRF', 'PostgreSQL'], desc: 'Installable expense tracker with budgets, savings goals, loans, recurring entries and CSV export.', live: 'https://chilavu.vercel.app/', code: 'https://github.com/sinan-prvt/Chilavu' },
+  // Concept sites: the brands are made up. Only Ottrah has a public repo.
+  { name: 'Garavo', kind: '3D car showroom concept', img: '/assets/garavo.webp', stack: ['Next.js', 'Three.js', 'GSAP'], desc: 'Walk around seven cars, change the paint, race them and watch the air move in a wind tunnel.', live: 'https://garavo.vercel.app/' },
+  { name: 'Backwater Wedding', kind: '3D wedding invitation concept', img: '/assets/backwater.webp', stack: ['Three.js', 'Vite', 'Lenis'], desc: 'An invitation you walk through: twelve chapters on the Kerala backwaters, from sunrise to fireworks.', live: 'https://backwater-wedding-psi.vercel.app/' },
+  { name: 'Resto', kind: '3D burger restaurant concept', img: '/assets/resto.webp', stack: ['Three.js', 'Cannon-es', 'Vite'], desc: 'Swipe a combo, stack a burger, pull a slice of pizza and watch the order being packed.', live: 'https://resto-burger.vercel.app/' },
+  { name: 'Nuruk', kind: '3D potato chip brand concept', img: '/assets/nuruk.webp', stack: ['Three.js', 'Vite', 'Lenis'], desc: 'Seven Kerala-leaning flavours in 3D packs, with a build-your-own box of three.', live: 'https://nuruk-chips.vercel.app/' },
+  { name: 'Ottrah Parfums', kind: '3D perfume house concept', img: '/assets/ottrah.webp', stack: ['Three.js', 'GSAP', 'Vite'], desc: 'Ten scents and one 3D bottle that travels through the whole page as you scroll.', live: 'https://sinan-prvt.github.io/ottrah/', code: 'https://github.com/sinan-prvt/ottrah' },
   { name: 'Amal & Samrin', kind: 'Wedding invitation', img: '/assets/amal.webp', stack: ['React 19', 'Vite', 'Framer Motion'], desc: 'Wedding invitation that opens from a wax-sealed envelope, with music, countdown and guest love taps.', live: 'https://amal-samrin-wedding.vercel.app/', code: 'https://github.com/sinan-prvt/Amal-Samrin-Wedding' },
   { name: 'Raeza & Ashwin', kind: 'Wedding invitation', img: '/assets/raeza.webp', stack: ['React 19', 'Vite', 'CSS'], desc: 'Dark and gold wedding reception invitation with a countdown, photo gallery and venue map.', live: 'https://raeza-ashwin-wedding.vercel.app/', code: 'https://github.com/sinan-prvt/Raeza-Ashwin-Wedding' },
   { name: 'SM Footwear', kind: 'Premium digital catalog', img: '/assets/smfootware.webp', stack: ['React', 'Django', 'Supabase'], desc: 'Mobile-first storefront and inventory with live search and WhatsApp deep-linking.', live: 'https://sm-footware-store.vercel.app/', code: 'https://github.com/sinan-prvt/SmFootware' },
@@ -80,7 +94,7 @@ export const PROFILE = {
     ['Based in', 'Malappuram, Kerala, India'],
     ['Works at', 'CreativHeads Agency'],
     ['Main tools', 'Python, Django, FastAPI, React, WordPress, Shopify, LangGraph'],
-    ['Projects shipped', '11'],
+    ['Projects shipped', '18'],
   ],
   jobs: [['CreativHeads Agency', 'Web Developer', 'July 2026 to now'], ['Bridgeon', 'Software Developer Intern', 'May 2025 to July 2026']],
   study: [['Indira Gandhi National Open University (IGNOU)', 'Bachelor of Computer Applications', 'July 2025 to now'], ['PKMMHSS Edarikode', 'Higher Secondary Education', '2023 to 2025']],
@@ -88,7 +102,7 @@ export const PROFILE = {
 
 // Questions people (and AI assistants) ask. Shown on the page and used in the structured data, so keep every answer true.
 export const FAQ = [
-  ['Who is Mohamed Sinan?', 'Mohamed Sinan Tharammal, also written Mohamed Sinan T, is a freelance web developer in Malappuram, Kerala. He builds business websites, online stores and web apps, using Django, FastAPI and React, and AI agents with LangGraph. He works as a web developer at CreativHeads Agency and has shipped 11 projects, including Resiko, an AI resume optimization agent.'],
+  ['Who is Mohamed Sinan?', 'Mohamed Sinan Tharammal, also written Mohamed Sinan T, is a freelance web developer in Malappuram, Kerala. He builds business websites, online stores and web apps, using Django, FastAPI and React, and AI agents with LangGraph. He works as a web developer at CreativHeads Agency and has shipped 18 projects, including Chirago, a website builder for local businesses, and Resiko, an AI resume optimization agent.'],
   ['Is he a web developer or a software developer?', 'Both. He is a full stack web and software developer based in Malappuram, Kerala. He builds websites and online stores, and the software behind them: APIs, databases, dashboards and AI features.'],
   ['Is he available for freelance work?', 'Yes. He takes on freelance website, online store and web app projects, working remotely from Kerala (UTC+5:30) with clients anywhere. The working day overlaps with the Gulf and Europe, and a morning or evening call works for the US.'],
   ['What can he build?', 'REST APIs and backends in Django, Django REST Framework and FastAPI, full-stack web apps with React, AI agents and RAG features with LangGraph and LangChain, and online stores with WooCommerce, Shopify or a custom Django backend.'],
