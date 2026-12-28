@@ -29,7 +29,7 @@ const DOODLE = [
   '<svg class="dd" viewBox="0 0 60 34" aria-hidden="true"><path pathLength="1" d="M3 31C8 8 26 2 36 10c8 8-6 18-9 9C25 9 42 3 56 14m-9-5 10 6-5 9"/></svg>',
   '<svg class="dd ring" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M14 9C40-2 92 2 96 18S62 39 34 36 0 22 8 13 52 1 78 7"/></svg>',
   '<svg class="dd" viewBox="0 0 60 44" aria-hidden="true"><path pathLength="1" d="m28 6 5 11 12 1-9 8 3 12-11-6-10 6 2-12-9-8 12-1 5-11M46 10l5-6M50 16l7-2"/></svg>'];
-export const blogHtml = { notes: '<i class="margin"></i>' + NOTES.map((p, i) => `<a class="nt" href="${p.href}"><span class="ddl">${i % 3 === 1 ? '' : DOODLE[i % 3]}</span><time>${i % 3 === 1 ? DOODLE[1] : ''}${p.date}</time><span class="tx"><strong>${p.title}</strong><span>${p.desc}</span></span><span class="tg">${p.tag}</span><span class="mn">${p.min} min</span><span class="pin"><img decoding="async" src="${p.img}" alt="" loading="lazy"></span><span class="sq">${GO}</span></a>`).join('') };
+export const blogHtml = { notes: '<i class="margin"></i>' + NOTES.map((p, i) => `<a class="nt" href="${p.href}"><span class="ddl">${i % 3 === 1 ? '' : DOODLE[i % 3]}</span><time>${i % 3 === 1 ? DOODLE[1] : ''}${p.date}</time><span class="tx"><strong>${p.title}</strong><span>${p.desc}</span></span><span class="tg">${p.tag}</span><span class="mn">${p.min} min</span><span class="pin"><img decoding="async" src="${p.img}" alt="" loading="lazy" width="1440" height="900"></span><span class="sq">${GO}</span></a>`).join('') };
 html.faqs = FAQ.map(([q, a]) => `<details><summary><h3>${q}</h3></summary><p>${a}</p></details>`).join('');
 
 // Results: counted from the project lists, so the numbers stay right when projects are added.

@@ -67,6 +67,7 @@ a{color:inherit}
 @media (max-width:640px){.posts a{grid-template-columns:1fr}.posts p,.posts .kw{grid-column:1}}
 
 /* article */
+.cover{max-width:calc(720px + 2*var(--gutter));margin-bottom:clamp(36px,5vw,56px)}.cover img{display:block;width:100%;height:auto;border-radius:14px}
 .prose{max-width:720px;margin-inline:auto;padding-bottom:clamp(60px,9vw,100px)}
 .prose h2{font-size:clamp(26px,3vw,34px);line-height:1.2;letter-spacing:-.03em;margin:2.2em 0 .5em;font-weight:600}
 .prose h3{font-size:21px;letter-spacing:-.02em;margin:1.8em 0 .4em;font-weight:600}

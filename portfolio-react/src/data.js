@@ -82,10 +82,10 @@ export const STEPS = [
 
 // Newest posts from /blog. min = reading time in minutes.
 export const NOTES = [
-  { date: 'Dec 2026', tag: 'Hiring', min: 3, title: 'How to find the best web developer in Kerala', desc: 'Seven checks to make before you pay anyone, me included.', img: '/assets/smfootware.webp', href: '/blog/best-web-developer-kerala/' },
-  { date: 'Oct 2026', tag: 'AI agents', min: 8, title: 'Building an AI agent with LangGraph, FastAPI and SSE', desc: 'Score, rewrite, re-score, and stream every step to React.', img: '/assets/resiko.webp', href: '/blog/langgraph-fastapi-ai-agent-sse/' },
-  { date: 'Oct 2026', tag: 'Django', min: 7, title: 'Django REST Framework performance: a practical checklist', desc: 'The order I work in when an API needs to be faster.', img: '/assets/taskio.webp', href: '/blog/django-rest-api-performance-checklist/' },
-  { date: 'Oct 2026', tag: 'Freelancing', min: 7, title: 'Hiring a freelance Django developer: a practical guide', desc: 'The brief, fixed price vs hourly, questions to ask and red flags.', img: '/assets/aivent.webp', href: '/blog/hire-freelance-django-developer/' },
+  { date: 'Dec 2026', tag: 'Hiring', min: 3, title: 'How to find the best web developer in Kerala', desc: 'Seven checks to make before you pay anyone, me included.', img: '/assets/post-kerala.webp', href: '/blog/best-web-developer-kerala/' },
+  { date: 'Oct 2026', tag: 'AI agents', min: 8, title: 'Building an AI agent with LangGraph, FastAPI and SSE', desc: 'Score, rewrite, re-score, and stream every step to React.', img: '/assets/post-agent.webp', href: '/blog/langgraph-fastapi-ai-agent-sse/' },
+  { date: 'Oct 2026', tag: 'Django', min: 7, title: 'Django REST Framework performance: a practical checklist', desc: 'The order I work in when an API needs to be faster.', img: '/assets/post-django.webp', href: '/blog/django-rest-api-performance-checklist/' },
+  { date: 'Oct 2026', tag: 'Freelancing', min: 7, title: 'Hiring a freelance Django developer: a practical guide', desc: 'The brief, fixed price vs hourly, questions to ask and red flags.', img: '/assets/post-hire.webp', href: '/blog/hire-freelance-django-developer/' },
 ];
 
 // Facts on /about/, also used in the structured data. Keep every line true.
