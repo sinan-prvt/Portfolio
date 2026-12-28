@@ -16,7 +16,7 @@ const PERSON = {
     { '@type': 'EducationalOccupationalCredential', name: 'Prompt Engineering for Everyone', recognizedBy: { '@type': 'Organization', name: 'IBM Developer Skills Network' } },
     { '@type': 'EducationalOccupationalCredential', name: 'Generative AI Mastermind', recognizedBy: { '@type': 'Organization', name: 'Outskill' } },
   ],
-  knowsAbout: ['Web development', 'Software development', 'Python', 'Django', 'Django REST Framework', 'FastAPI', 'React', 'PostgreSQL', 'LangGraph', 'LangChain', 'AI agents', 'Retrieval-augmented generation', 'Docker', 'AWS', 'WooCommerce', 'Shopify'],
+  knowsAbout: ['Web development', 'Software development', 'Python', 'Django', 'Django REST Framework', 'FastAPI', 'React', 'PostgreSQL', 'LangGraph', 'LangChain', 'AI agents', 'Retrieval-augmented generation', 'Docker', 'AWS', 'WordPress', 'Elementor', 'WooCommerce', 'Shopify'],
   sameAs: SOCIALS,
 };
 
